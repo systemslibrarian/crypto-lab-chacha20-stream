@@ -87,3 +87,17 @@ The live demo links [EUROCRYPT 2025 bit-puncturing research](https://eprint.iacr
 ## Reduced-round research trace
 
 The source-linked research section has a separate 6/7/20-round prefix trace using the public [RFC 8439 §2.3.2 input](https://www.rfc-editor.org/rfc/rfc8439#section-2.3.2). It shows the working matrix before feed-forward and the standard block only at the full 20-round endpoint. This does not run the paper’s bit-puncturing attack or its fractional-round convention. The encryption API and session visualization remain full ChaCha20; research controls cannot select a weaker cipher. ARX structure is not a browser timing-resistance proof.
+
+## Attack Challenge
+
+Students write their own nonce-reuse attack in JavaScript, in the shared Crypto
+Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Each
+game hides a message under a fresh ChaCha20 key; the program may have the same
+sender encrypt its own messages and must return the secret exactly.
+
+- **Reused (key, nonce):** encrypting zeros returns the keystream, and every
+  message is recovered.
+- **Fresh nonce per message (control):** the same program recovers none.
+
+The game, the predictions and the checker's 10 tested mutations are in
+[docs/attack-challenge.md](docs/attack-challenge.md).

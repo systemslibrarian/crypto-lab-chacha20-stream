@@ -188,7 +188,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // Both the anti-flash script in index.html's <head> and the shared header's
   // toggle use the key 'theme'; seeding it is the same route a returning
   // visitor takes.
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Guarded: the student runner's sandboxed iframes run init scripts too, and have no localStorage.
+  await page.addInitScript((t) => { if (window.top === window) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
