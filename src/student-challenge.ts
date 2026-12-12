@@ -95,7 +95,7 @@ export function mountReuseChallenge(host: HTMLElement): void {
   mountStudentWorkspace(panel, {
     exercises: reuseExercises,
     kind: 'Recover',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Write a Python recovery attack and measure what changes when one ChaCha20 nonce is reused.',
