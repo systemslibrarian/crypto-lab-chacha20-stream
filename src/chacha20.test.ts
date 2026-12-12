@@ -5,6 +5,7 @@
 // to the official RFC 8439 test vectors and cross-check every keystream byte
 // against the production @noble/ciphers implementation.
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { chacha20 } from '@noble/ciphers/chacha.js';
 import {
   quarterRound,
@@ -105,6 +106,23 @@ describe('serializeBlock', () => {
 // Cross-check the teaching engine against production @noble/ciphers ------------
 
 describe('hand-rolled engine vs @noble/ciphers', () => {
+  it('reproduces the shared multi-block RFC fixture independently', () => {
+    const cases = JSON.parse(readFileSync('python/fixtures/vectors.json', 'utf8')) as Array<{
+      keyHex: string; nonceHex: string; plaintextHex: string; ciphertextHex: string; counter: number;
+    }>;
+    for (const item of cases) {
+      const actual = chacha20(
+        hex(item.keyHex),
+        hex(item.nonceHex),
+        hex(item.plaintextHex),
+        undefined,
+        item.counter,
+      );
+      expect(toHex(actual)).toBe(item.ciphertextHex);
+      expect(actual.length).toBeGreaterThan(64);
+    }
+  });
+
   it('keystream block matches noble for counter 0', () => {
     const key = new Uint8Array(32).fill(7);
     const nonce = new Uint8Array(12).fill(3);

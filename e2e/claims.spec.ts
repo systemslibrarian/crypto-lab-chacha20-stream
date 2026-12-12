@@ -603,3 +603,22 @@ test('a nonce change anywhere keeps every section describing the same key and no
     expect(cells[13 + i]!.value, `nonce word ${i}`).toBe(le32(nonce, i));
   }
 });
+
+test('Challenge: the independently derived zero-plaintext recovery separates reuse from its control', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('./#challenge');
+  const worked = page.locator('#student-worked');
+  await worked.locator('summary').click();
+  await page.locator('#student-load-worked').click();
+  const solution = await page.locator('#student-code').inputValue();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+
+  await page.locator('#student-exercise').selectOption('chacha-fresh');
+  await page.locator('#student-code').fill(solution);
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('0');
+});

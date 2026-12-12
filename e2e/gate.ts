@@ -105,6 +105,12 @@ export async function settle(page: Page): Promise<void> {
   );
 }
 
+/** Wait through lazy Python loading and worker execution before auditing a live result. */
+async function awaitLiveContent(page: Page, state: 'complete' | 'error'): Promise<void> {
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', state, { timeout: 180_000 });
+  await expect(page.locator('#student-run')).toBeEnabled();
+}
+
 /**
  * Assert that reduced motion left the page visible, not merely un-animated.
  *
@@ -740,4 +746,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await expect(d).toHaveAttribute('open', '');
     await scanAt(`disclosure ${i + 1} of ${count} open`);
   }
+
+  // ── Python Challenge — lazy runtime, result and named error ──────────────
+  await page.locator('#challenge').scrollIntoViewIfNeeded();
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return b"wrong"\n');
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await awaitLiveContent(page, 'complete');
+  await scanAt('Challenge completed with a measured recovery result');
+
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return "wrong type"\n');
+  await page.locator('#student-run').click();
+  await awaitLiveContent(page, 'error');
+  await expect(page.locator('#student-state')).toContainText('Return the secret message as bytes');
+  await scanAt('Challenge wrong-return-type error');
 }

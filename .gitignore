@@ -28,3 +28,8 @@ dist-ssr
 *.sln
 *.sw?
 chat.md
+
+# Python practice kit
+__pycache__/
+*.py[cod]
+.venv/

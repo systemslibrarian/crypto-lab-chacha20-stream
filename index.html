@@ -145,9 +145,10 @@
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">ChaCha20 secures TLS 1.3, QUIC, and Android traffic on hardware that lacks fast, constant-time AES. Its safety hinges on one rule: never repeat a nonce under the same key, or an attacker recovers plaintext with no key at all.</p>
+          <p class="cl-hero-why-text">ChaCha20 is used in protocols including TLS 1.3. Its safety hinges on one rule: never repeat a nonce under the same key, because reuse exposes plaintext relationships and lets known or chosen plaintext reveal other messages.</p>
         </aside>
       </header>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
       <!-- in-page theme toggle: hidden by shared topbar CSS, kept for lab theme JS -->
       <button id="theme-toggle" aria-label="Switch to light mode">🌙</button>
 
@@ -348,13 +349,13 @@
         <div class="info-tab-panel active" id="tab-comparison" role="tabpanel" aria-labelledby="tabbtn-comparison">
           <h3>Why ChaCha20?</h3>
           <ul>
-            <li><strong>Software performance without AES-NI:</strong> On devices lacking hardware AES instructions (mobile, IoT, older ARM), ChaCha20 runs 2–3× faster than software AES.</li>
-            <li><strong>Timing-attack resistance:</strong> Table-based software AES uses S-box lookups indexed by secret data, which can leak timing through the cache; constant-time AES needs bitslicing or hardware instructions. ChaCha20's ARX design (Add-Rotate-XOR) uses only constant-time operations — no lookup tables.</li>
+            <li><strong>Software performance without AES hardware:</strong> ChaCha was designed for efficient software, but relative speed depends on the named implementation, compiler and hardware.</li>
+            <li><strong>No secret-indexed lookup tables in the design:</strong> Table-based software AES can leak through caches. ChaCha20's Add-Rotate-XOR structure removes those lookups, but that property alone does not prove an implementation resistant to timing, power, electromagnetic or fault attacks.</li>
             <li><strong>Google's choice:</strong> Google adopted ChaCha20-Poly1305 for Android TLS and QUIC because most mobile devices lacked AES-NI when the decision was made.</li>
             <li><strong>RFC 8439:</strong> Standardizes ChaCha20 and Poly1305 for IETF protocols including TLS 1.3.</li>
           </ul>
           <h3>ARX Design</h3>
-          <p>ChaCha20 uses only three operations — <strong>Add</strong> (mod 2³²), <strong>Rotate</strong> (bit rotation), and <strong>XOR</strong>. These are constant-time on virtually all CPUs, making side-channel attacks fundamentally harder.</p>
+          <p>ChaCha20 uses only three operations — <strong>Add</strong> (mod 2³²), <strong>Rotate</strong> (bit rotation), and <strong>XOR</strong>. This avoids secret-indexed tables in the algorithm; implementation, compiler and physical-device behavior still determine side-channel exposure.</p>
         </div>
 
         <!-- Tab 2 — State Matrix -->
@@ -390,7 +391,7 @@
             <li><strong>Never reuse a nonce+key pair.</strong> This demo's Section D shows exactly why — the keystream cancels, leaking plaintext XORs.</li>
             <li><strong>Prefer XChaCha20 for long-lived keys.</strong> Its 192-bit nonce is large enough for random generation without realistic collision risk.</li>
             <li><strong>Always pair with Poly1305 for authentication.</strong> ChaCha20 alone provides confidentiality, not integrity. Use ChaCha20-Poly1305 (AEAD) in production.</li>
-            <li><strong>Counter overflow at 2³² blocks = 256 GB per key/nonce.</strong> For larger data streams, rotate key/nonce pairs.</li>
+            <li><strong>Counter overflow at 2³² blocks = 256 GiB per key/nonce.</strong> Stop before the counter wraps; the RFC 8439 AEAD construction reserves block zero for its one-time Poly1305 key.</li>
           </ol>
         </div>
       </div>
@@ -421,7 +422,11 @@
 <p>The <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a> encryption path remains 20 rounds (80 quarter-round operations per block), with RFC 8439 controls. <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-matsui-line/">Matsui Line</a> and <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a> teach linear and differential attacks at their own toy/published-cipher scales; they do not execute this ChaCha attack. Reviewed 12 October 2026.</p>
 <div id="research-trace"></div>
 </section>
+
+      <div id="challenge-host"></div>
 </main>
+
+      <section id="lecture-reading" class="lecture-reading" aria-labelledby="lecture-reading-title"></section>
 
       <footer>
         <p>Part of <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a></p>

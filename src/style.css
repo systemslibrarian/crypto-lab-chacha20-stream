@@ -1048,8 +1048,8 @@ footer .verse {
 #research-state strong { color: var(--accent); }
 #research-feedforward { overflow-wrap: anywhere; }
 
-/* Student Attack Challenge: the runner reads --student-* tokens; map them onto this lab's palette. */
-#attack-challenge.student-workspace {
+/* Challenge: shared behavior, this lab's palette. */
+#challenge.student-workspace {
   --student-bg: var(--bg);
   --student-bg-raised: var(--bg-card);
   --student-surface: var(--bg-card);
@@ -1075,8 +1075,33 @@ footer .verse {
   --student-ok-ink: var(--green);
   --student-mono: var(--mono);
   --student-display: var(--sans);
+  margin-top: 2rem;
   min-width: 0;
 }
-:where(#attack-challenge.student-workspace) button { width: auto; margin-top: 0; }
-#attack-challenge.student-workspace button { background-image: none; }
-#attack-challenge.student-workspace select { appearance: auto; background-image: none; }
+:where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
+#challenge.student-workspace button { background-image: none; }
+#challenge.student-workspace select { appearance: auto; background-image: none; }
+
+.challenge-callout {
+  margin: 0 0 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  font-weight: 700;
+}
+.challenge-callout a { color: var(--accent); }
+
+.lecture-reading {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+.lecture-reading h2 { margin-top: 0; }
+.lecture-reading li + li { margin-top: .9rem; }
+.lecture-reading a { text-decoration: underline; text-underline-offset: .15em; }
+.reading-refs { display: block; color: var(--accent); font-weight: 700; }
+.reading-why { margin: .25rem 0 0; color: var(--text-dim); }

@@ -1,79 +1,131 @@
 import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-bit/experiments';
-import 'crypto-lab-hidden-bit/experiments/style.css';
 import { createReuseChallenge, type NonceMode } from './reuse-challenge';
+import { withReading } from './reading';
 
-/** Ask for an encryption of zeros: under a reused nonce, its ciphertext is the keystream. */
-export const KEYSTREAM_ATTACK = `async function attack(oracle) {
-  const hex = (h) => Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
-  const { ciphertext } = await oracle.target(null);
-  const c = hex(ciphertext);
-  const zeros = new Uint8Array(c.length);
-  const ks = hex((await oracle.encrypt(zeros)).ciphertext);   // 0 XOR keystream = keystream
-  return String.fromCharCode(...c.map((b, i) => b ^ ks[i]));
+/** Encrypt zeros to obtain the reused keystream, then remove it from the target. */
+export const PYTHON_KEYSTREAM_ATTACK = `def recover(oracle) -> bytes:
+    target = oracle.target(None)
+    ciphertext = bytes.fromhex(target["ciphertext"])
+    chosen = oracle.encrypt(bytes(len(ciphertext)))
+    keystream = bytes.fromhex(chosen["ciphertext"])
+    return xor(ciphertext, keystream)
+`;
+
+export const PYTHON_STARTER = `def recover(oracle) -> bytes:
+    target = oracle.target(None)
+    ciphertext = bytes.fromhex(target["ciphertext"])
+    # TODO: use oracle.encrypt(message: bytes) to recover the message.
+    _ = oracle.encrypt(bytes(1))
+    return bytes(len(ciphertext))
+`;
+
+const javascriptShape = `async function attack(oracle) {
+  const target = await oracle.target(null);
+  return new Uint8Array(target.ciphertext.length / 2);
 }`;
 
-const starter = `async function attack(oracle) {
-  // await oracle.target(null) → { nonce, ciphertext } (hex) of the secret message.
-  // await oracle.encrypt(bytes) → { nonce, ciphertext } (hex) from the same sender; at most 4, up to 64 bytes.
-  // Return the secret message exactly, as a string.
-  const { nonce, ciphertext } = await oracle.target(null);
-  return '';   // replace with your own recovery
-}`;
+const pythonApiHint =
+  'def recover(oracle) -> bytes returns the exact secret-message bytes. target(None) returns nonce and ciphertext as hex. encrypt(message: bytes) returns nonce and ciphertext as hex; at most four calls, each 1 to 64 bytes.';
 
-const apiHint = 'async function attack(oracle) → the secret message. await oracle.target(null) → { nonce, ciphertext }; await oracle.encrypt(Uint8Array) → { nonce, ciphertext } (4 calls).';
-
-function exercise(id: string, mode: NonceMode, label: string, description: string, worked: StudentExercise<string>['worked']): StudentExercise<string> {
+function exercise(
+  id: string,
+  mode: NonceMode,
+  label: string,
+  description: string,
+  prediction: string,
+  explanation: string,
+): StudentExercise<Uint8Array> {
   return {
-    id, label, description, apiHint, starter, worked,
-    inputHint: 'Each game draws a fresh key and a secret message of five generated words. You see its ciphertext and may have the same sender encrypt messages you choose.',
-    metric: { kind: 'forgery' },
+    id,
+    label,
+    description,
+    inputHint:
+      'Each trial samples a fresh 32-byte key, target nonce and five-word message. The checker accepts only the exact sampled message bytes.',
+    apiHint:
+      'async function attack(oracle) returns Uint8Array and may call target(null) and encrypt(Uint8Array).',
+    metric: {
+      kind: 'recovery',
+      explanation:
+        'Recovery success is the fraction of fresh trials whose returned bytes exactly equal the sampled message. The Wilson interval describes sampling variation for this toy experiment.',
+    },
+    card: withReading('challenge', {
+      construction: label,
+      game: 'Recover the secret five-word message from its nonce and ChaCha20 ciphertext.',
+      budget: 'One target lookup and at most four chosen-plaintext encryptions of 1 to 64 bytes.',
+      predict: prediction,
+    }),
+    starter: javascriptShape,
+    python: { starter: PYTHON_STARTER, apiHint: pythonApiHint },
+    worked: {
+      source: javascriptShape,
+      pythonSource: PYTHON_KEYSTREAM_ATTACK,
+      title: 'Encrypt zeros, then XOR away the reused keystream',
+      prediction,
+      explanation,
+    },
     createGame: () => createReuseChallenge(mode),
   };
 }
 
-export const reuseExercises: readonly StudentExercise<string>[] = [
-  exercise('chacha-reused', 'reused', 'One (key, nonce) for every message',
-    'The sender’s nonce is stuck: every message, yours and the secret one, is encrypted with the same key and nonce, as in the nonce-reuse panel above.',
-    {
-      source: KEYSTREAM_ATTACK,
-      title: 'Encrypt zeros, get the keystream',
-      prediction: 'Success 1. ChaCha20 is a stream cipher: ciphertext = plaintext XOR keystream, and the keystream depends only on the key, nonce and counter. With them reused, the ciphertext of all-zero bytes is the keystream itself, and XORing it with the secret ciphertext returns the message.',
-      explanation: 'One known or chosen plaintext under the reused nonce is enough. Without one, the two ciphertexts still XOR to the XOR of the plaintexts, which is what crib-dragging attacks.',
-    }),
-  exercise('chacha-fresh', 'fresh', 'Control: a fresh 96-bit nonce per message',
-    'The same sender and key, but every message gets its own random nonce, as RFC 8439 requires.',
-    {
-      source: KEYSTREAM_ATTACK,
-      title: 'The same program with fresh nonces',
-      prediction: 'Success 0. Your zeros are encrypted under a different nonce, so their keystream is unrelated to the secret message’s. XORing them gives bytes that match the message with probability 2^−8 per byte, far below one in a million for any message here.',
-      explanation: 'This is the control. Fresh nonces under one key keep every keystream independent, which is exactly the property ChaCha20’s security rests on. Random 96-bit nonces stay safe for about 2^32 messages per key.',
-    }),
+export const reuseExercises: readonly StudentExercise<Uint8Array>[] = [
+  exercise(
+    'chacha-reused',
+    'reused',
+    'One key-and-nonce pair for every message',
+    'The sender repeats the target nonce for every chosen plaintext.',
+    'Success exactly 1: encrypting zero bytes exposes the same keystream used on the target.',
+    'ChaCha20 XORs plaintext with a key-, nonce- and counter-dependent keystream. With the nonce repeated, the zero plaintext reveals the target keystream byte for byte.',
+  ),
+  exercise(
+    'chacha-fresh',
+    'fresh',
+    'Control: a fresh 96-bit nonce for each message',
+    'The sender keeps the key but draws a new nonce for every chosen plaintext.',
+    'Success is at most 2^−232 per trial in the independent-keystream model because every generated target has at least 29 bytes; expect zero successes at this lab’s N.',
+    'The zero plaintext is encrypted under a different nonce, so it reveals a different keystream. Exact recovery would require every accidental byte to match.',
+  ),
 ];
 
-export function mountReuseChallenge(parent: HTMLElement): void {
+export function mountReuseChallenge(host: HTMLElement): void {
   const panel = document.createElement('section');
-  panel.id = 'attack-challenge';
-  panel.setAttribute('aria-label', 'Student Attack Challenge');
-  parent.append(panel);
+  panel.id = 'challenge';
+  panel.className = 'student-workspace';
+  panel.setAttribute('aria-label', 'Challenge');
+  host.append(panel);
   mountStudentWorkspace(panel, {
     exercises: reuseExercises,
-    heading: 'Attack Challenge: read a message under a reused nonce',
-    kicker: 'WRITE, PREDICT, TEST',
-    intro: 'Write your own attack on nonce reuse in JavaScript. Each game hides a message under a fresh ChaCha20 key; your program may have the same sender encrypt its own messages. Predict how often it recovers the secret, then see what a fresh nonce changes.',
-    rules: 'Each game draws a fresh key and message. Your program returns a string. A win means it equals the secret message exactly; the shared runner calls this a forgery-style success rate. A fifth encryption, an exception or a timeout aborts the batch.',
+    kind: 'Recover',
+    level: 'Beginner',
+    heading: 'Challenge',
+    kicker: 'STUDENT-WRITTEN PYTHON',
+    goal: 'Write a Python recovery attack and measure what changes when one ChaCha20 nonce is reused.',
+    intro:
+      'A stream cipher hides a message by XORing it with a keystream. You can ask the same sender to encrypt bytes you choose, then return the hidden message exactly. Comparing a repeated nonce with fresh nonces makes the failure mechanism—and its control—directly measurable.',
+    rules:
+      'Every trial samples a fresh key, target nonce and generated message. Invalid calls, a wrong return type, an exception, an unfinished query or a timeout fail closed. These results demonstrate this chosen-plaintext toy game; they do not claim that full-round ChaCha20 is cryptanalytically broken.',
+    runtimeHint:
+      'Every trial receives a fresh Python namespace and game. Python runs in a dedicated worker with an external deadline; a timeout terminates that worker and a later Run starts clean.',
+    traceHint:
+      'The transcript records only call counts, nonce policy and message length after scoring. It never exports keys, plaintexts, random state or keystream bytes.',
+    languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Run the nonce-reuse panel above and note what XORing the two ciphertexts gives.',
-        'Write the keystream program and predict its success under a reused nonce.',
-        'Run it with fresh nonces and explain the result.',
-        'Change the program to use a known message instead of zeros, and explain why that works too.',
+        'Predict the repeated-nonce and fresh-nonce results before running code.',
+        'Use a chosen all-zero message to expose a keystream.',
+        'Run the same program in both modes and compare the Wilson intervals.',
+        'Explain why changing only the nonce changes the recovery result.',
       ],
-      handIn: 'Submit your program, predictions, exported JSON, batch history and Wilson intervals, and a paragraph on why a stream cipher must never reuse a (key, nonce) pair.',
-      link: { href: 'https://github.com/systemslibrarian/crypto-lab-chacha20-stream/blob/main/docs/attack-challenge.md', label: 'Instructor and student worksheet' },
+      handIn:
+        'Submit your Python program, predictions, run history and Wilson intervals, plus a paragraph distinguishing nonce reuse from a break of full-round ChaCha20.',
+      link: {
+        href: 'https://github.com/systemslibrarian/crypto-lab-chacha20-stream/blob/main/docs/attack-challenge.md',
+        label: 'Instructor and student worksheet',
+      },
     },
     defaultTrials: 50,
     maxTrials: 500,
+    pythonKit: { href: 'chacha20-stream-python-kit.zip', label: 'Download the Python kit' },
     exportFilename: 'chacha20-stream-nonce-reuse-experiment.json',
   });
 }

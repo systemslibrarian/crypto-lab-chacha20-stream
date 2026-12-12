@@ -3,7 +3,7 @@
  *
  * Each game draws a fresh ChaCha20 key and a secret message, and shows its
  * ciphertext. The program may have the same sender encrypt messages of its
- * choice, and must return the secret message exactly.
+ * choice, and must return the secret message bytes exactly.
  *
  *   reused  the sender encrypts everything under one (key, nonce): keystream reuse
  *   fresh   the sender draws a fresh 96-bit nonce for every message (the control)
@@ -43,7 +43,7 @@ export function secretMessage(platform: ReusePlatform): string {
 const encoder = new TextEncoder();
 const xor = (data: Uint8Array, keystream: Uint8Array): Uint8Array => data.map((b, i) => b ^ keystream[i]!);
 
-export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatform = webPlatform): Promise<StudentGame<string>> {
+export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatform = webPlatform): Promise<StudentGame<Uint8Array>> {
   if (!MODES.includes(mode)) throw new TypeError('Unknown construction.');
   const key = fresh(platform, 32);
   const targetNonce = fresh(platform, 12);
@@ -63,10 +63,11 @@ export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatf
     if (failure) throw failure;
     if (closed) throw new Error('This game is already closed.');
   };
-  const parseResult = (raw: unknown): string => {
+  const parseResult = (raw: unknown): Uint8Array => {
     checkOpen();
-    if (typeof raw !== 'string' || raw.length > 256) return fail(new TypeError('Return the secret message as a string of at most 256 characters.'));
-    return raw;
+    if (!(raw instanceof Uint8Array)) return fail(new TypeError('Return the secret message as bytes.'));
+    if (raw.length < 1 || raw.length > MAX_CHOSEN_BYTES) return fail(new TypeError(`Return 1 to ${MAX_CHOSEN_BYTES} secret-message bytes.`));
+    return raw.slice();
   };
   return {
     oracles: Object.freeze({
@@ -103,15 +104,15 @@ export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatf
       },
     }),
     parseResult,
-    finish: (answer: string) => {
+    finish: (answer: Uint8Array) => {
       const guess = parseResult(answer);
       if (pending !== 0) return fail(new Error('Await every oracle query before returning an answer.'));
       closed = true;
-      const won = guess === secret;
+      const won = guess.length === secretBytes.length && guess.every((byte, index) => byte === secretBytes[index]);
       return {
         won,
         title: won ? 'Secret message recovered exactly' : 'Not the secret message',
-        detail: won ? `“${secret}”` : `You returned ${JSON.stringify(guess.slice(0, 60))}; the message was “${secret}”.`,
+        detail: won ? 'The returned bytes match the sampled five-word message.' : 'The returned bytes do not match the sampled message.',
         queries: transcript.map((q) => ({ ...q })),
         record: { construction: mode, encryptions, length: secretBytes.length },
       };

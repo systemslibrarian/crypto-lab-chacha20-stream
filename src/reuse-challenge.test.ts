@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chacha20 } from '@noble/ciphers/chacha.js';
 import { createReuseChallenge, ENCRYPT_LIMIT, secretMessage, WORDS, type NonceMode, type ReusePlatform } from './reuse-challenge';
-import { KEYSTREAM_ATTACK } from './student-challenge';
 
 function seeded(seed: number): ReusePlatform {
   let a = seed >>> 0;
@@ -18,12 +17,18 @@ function scripted(...chunks: number[][]): ReusePlatform {
   return { randomBytes: (n) => { const c = chunks.shift(); if (!c || c.length !== n) throw new Error(`script wanted ${n}`); return Uint8Array.from(c); } };
 }
 const hex = (h: string) => Uint8Array.from(h.match(/../g)!, (x) => parseInt(x, 16));
-const compile = (src: string) => new Function(`${src}\nreturn attack;`)() as (o: unknown) => Promise<string>;
+async function recover(oracles: Record<string, (arg: unknown) => Promise<unknown>>): Promise<Uint8Array> {
+  const target = await oracles.target(null) as { ciphertext: string };
+  const ciphertext = hex(target.ciphertext);
+  const chosen = await oracles.encrypt(new Uint8Array(ciphertext.length)) as { ciphertext: string };
+  const keystream = hex(chosen.ciphertext);
+  return ciphertext.map((byte, index) => byte ^ keystream[index]!);
+}
 async function wins(mode: NonceMode, games: number, seed0: number): Promise<number> {
   let w = 0;
   for (let i = 0; i < games; i++) {
     const game = await createReuseChallenge(mode, seeded(seed0 + i));
-    if ((await game.finish(game.parseResult(await compile(KEYSTREAM_ATTACK)(game.oracles)))).won) w++;
+    if ((await game.finish(await recover(game.oracles))).won) w++;
   }
   return w;
 }
@@ -32,7 +37,13 @@ const KEY = new Array(32).fill(7), NONCE = new Array(12).fill(9), WORDBYTES = [0
 describe('nonce-reuse challenger', () => {
   it('picks five words, one per random byte, by its low 5 bits', () => {
     expect(WORDS.length).toBe(32);
+    expect(Math.min(...WORDS.map((word) => new TextEncoder().encode(word).length))).toBe(5);
     expect(secretMessage(scripted(WORDBYTES))).toBe('river lantern copper lantern pocket');
+  });
+
+  it('rejects unknown modes and malformed random source output', async () => {
+    await expect(createReuseChallenge('none' as NonceMode, seeded(1))).rejects.toThrow('Unknown construction.');
+    await expect(createReuseChallenge('reused', { randomBytes: (length) => new Uint8Array(length - 1) })).rejects.toThrow('Random source returned an invalid byte string.');
   });
 
   it('encrypts the secret with RFC 8439 ChaCha20 under the drawn key and nonce', async () => {
@@ -41,9 +52,9 @@ describe('nonce-reuse challenger', () => {
     expect(t.nonce).toBe('09'.repeat(12));
     const plain = chacha20(Uint8Array.from(KEY), Uint8Array.from(NONCE), hex(t.ciphertext));
     expect(new TextDecoder().decode(plain)).toBe('river lantern copper lantern pocket');
-    expect((await game.finish('river lantern copper lantern pocket')).won).toBe(true);
+    expect((await game.finish(new TextEncoder().encode('river lantern copper lantern pocket'))).won).toBe(true);
     const wrong = await createReuseChallenge('reused', scripted(KEY, NONCE, WORDBYTES));
-    expect((await wrong.finish('river lantern copper lantern')).won).toBe(false);
+    expect((await wrong.finish(new TextEncoder().encode('river lantern copper lantern'))).won).toBe(false);
   });
 
   it('reused: the sender encrypts chosen bytes under the target’s own nonce', async () => {
@@ -62,7 +73,7 @@ describe('nonce-reuse challenger', () => {
     expect(out.ciphertext).toBe(Buffer.from(chacha20(Uint8Array.from(KEY), Uint8Array.from(other), new Uint8Array(8))).toString('hex'));
   });
 
-  it(`encrypts at most ${ENCRYPT_LIMIT} messages of 1 to 64 bytes, and failures are fatal`, async () => {
+  it(`enforces call and result schemas, ${ENCRYPT_LIMIT}-query limit, and sticky failures`, async () => {
     const g = await createReuseChallenge('reused', seeded(1));
     for (let i = 0; i < ENCRYPT_LIMIT; i++) await g.oracles.encrypt(new Uint8Array(1));
     await expect(g.oracles.encrypt(new Uint8Array(1))).rejects.toThrow(`This game encrypts at most ${ENCRYPT_LIMIT} messages.`);
@@ -77,17 +88,25 @@ describe('nonce-reuse challenger', () => {
       const g2 = await createReuseChallenge('reused', seeded(2));
       await expect((g2.oracles as Record<string, (x: unknown) => Promise<unknown>>)[oracle](arg)).rejects.toThrow(message);
     }
-    const g3 = await createReuseChallenge('reused', seeded(3));
-    expect(() => g3.parseResult(5)).toThrow('Return the secret message as a string of at most 256 characters.');
+    const invalidResults: [unknown, string][] = [
+      [5, 'Return the secret message as bytes.'],
+      ['text', 'Return the secret message as bytes.'],
+      [new Uint8Array(0), 'Return 1 to 64 secret-message bytes.'],
+      [new Uint8Array(65), 'Return 1 to 64 secret-message bytes.'],
+    ];
+    for (const [answer, message] of invalidResults) {
+      const g3 = await createReuseChallenge('reused', seeded(3));
+      expect(() => g3.parseResult(answer)).toThrow(message);
+    }
   });
 
   it('rejects a result while a query is outstanding, and closes after finish', async () => {
     const g = await createReuseChallenge('reused', seeded(4));
     const inflight = g.oracles.encrypt(new Uint8Array(1));
-    expect(() => g.finish('x')).toThrow('Await every oracle query before returning an answer.');
+    expect(() => g.finish(new Uint8Array([1]))).toThrow('Await every oracle query before returning an answer.');
     await expect(inflight).rejects.toThrow('Await every oracle query before returning an answer.');
     const g2 = await createReuseChallenge('reused', seeded(5));
-    await g2.finish('x');
+    g2.finish(new Uint8Array([1]));
     await expect(g2.oracles.target(null)).rejects.toThrow('This game is already closed.');
   });
 });
