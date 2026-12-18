@@ -30,7 +30,7 @@ A plain-language primer opens the page — defining stream cipher, key, nonce, k
 - **Nonce reuse (two-time pad)** — Encrypting two messages with the same key and nonce produces identical keystreams, so XORing the ciphertexts yields the XOR of the plaintexts. The demo's Section D demonstrates this directly.
 - **Missing authentication** — ChaCha20 is malleable: an attacker can flip bits in the ciphertext and the corresponding plaintext bits flip predictably. Without Poly1305 or another MAC, tampered ciphertext decrypts without any error.
 - **Counter overflow** — Raw ChaCha20 has 2³² counter values for 64-byte blocks (256 GiB) when starting at zero. RFC 8439 AEAD reserves block zero for the Poly1305 key, leaving 2³² − 1 payload blocks. Stop before the counter wraps.
-- **Nonce uniqueness** — This demo generates random nonces, but RFC 8439 requires each nonce to be unique under a key; randomness alone is not a universal uniqueness guarantee. Protocols can enforce uniqueness with a per-key counter and separate nonce spaces for senders.
+- **Nonce uniqueness**. The ordinary playground advances a 96-bit session counter for each encryption and saves the ciphertext with its key and nonce. Reloading generates a new key. Deployed protocols must coordinate nonce allocation among senders that share a key. [RFC 8439 §2.3](https://www.rfc-editor.org/rfc/rfc8439#section-2.3)
 
 ## Real-World Usage
 

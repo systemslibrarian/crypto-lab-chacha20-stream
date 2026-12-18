@@ -14,8 +14,7 @@ import type { ChachaBlockResult } from './quarterround.ts';
 
 // ─── State ───────────────────────────────────────────────────
 let currentKey = generateKey();
-let currentNonce = generateNonce();
-let lastCiphertext: Uint8Array | null = null;
+let currentNonce = new Uint8Array(12);
 
 // Quarter-round stepper state
 let blockResult: ChachaBlockResult | null = null;
@@ -36,12 +35,24 @@ function emitKeyNonce(reason: KeyNonceReason) {
 }
 
 function setKey(k: Uint8Array) {
+  currentNonce = nextNonce();
   currentKey = k;
   emitKeyNonce('key');
 }
 
-function setNonce(n: Uint8Array) {
-  currentNonce = n;
+// The ordinary playground advances one session counter. A reload generates a
+// fresh key. The separate research and teaching fixtures do not use it.
+function nextNonce(): Uint8Array<ArrayBuffer> {
+  const next = currentNonce.slice();
+  for (let i = next.length - 1; i >= 0; i--) {
+    next[i] = (next[i]! + 1) & 0xff;
+    if (next[i] !== 0) return next;
+  }
+  throw new Error('The session nonce counter is exhausted. Reload to generate a new key.');
+}
+
+function advanceNonce() {
+  currentNonce = nextNonce();
   emitKeyNonce('nonce');
 }
 
@@ -108,6 +119,7 @@ function byteColor(byte: number): { bg: string; fg: string } {
 
 // ─── Section A: Encrypt/Decrypt ──────────────────────────────
 function initEncryptDecrypt() {
+  let lastEncryption: { ciphertext: Uint8Array; key: Uint8Array; nonce: Uint8Array } | null = null;
   const keyDisplay = $('#key-display') as HTMLElement;
   const nonceDisplay = $('#nonce-display') as HTMLElement;
   const ptInput = $('#plaintext-input') as HTMLTextAreaElement;
@@ -183,13 +195,13 @@ function initEncryptDecrypt() {
     grid.addEventListener('mouseleave', () => setActive(-1));
     // Keyboard: the container is focusable; arrow keys walk columns.
     let kb = 0;
-    xorViz.addEventListener('keydown', (e) => {
+    xorViz.onkeydown = (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         kb = Math.max(0, Math.min(ptBytes.length - 1, kb + (e.key === 'ArrowRight' ? 1 : -1)));
         setActive(kb);
         e.preventDefault();
       }
-    });
+    };
   }
 
   function refreshKeyNonce() {
@@ -199,39 +211,44 @@ function initEncryptDecrypt() {
     nonceLen.textContent = `${currentNonce.length} bytes`;
   }
 
-  // Re-encrypt live whenever plaintext, key, or nonce changes. The decrypted
-  // box is cleared because any prior recovery is now stale.
-  function liveEncrypt() {
+  // Called once per allocated nonce. Empty input retires all previous output.
+  function renderEncryption() {
     const pt = ptInput.value;
     ptLen.textContent = `${new TextEncoder().encode(pt).length} bytes`;
     if (!pt) {
-      lastCiphertext = null;
+      lastEncryption = null;
       ctDisplay.textContent = '';
       ctLen.textContent = '';
       decryptedDisplay.textContent = '';
       xorViz.innerHTML = '';
+      xorViz.onkeydown = null;
       return;
     }
-    lastCiphertext = encrypt(pt, currentKey, currentNonce);
-    ctDisplay.textContent = toHex(lastCiphertext);
-    ctLen.textContent = `${lastCiphertext.length} bytes`;
+    const ciphertext = encrypt(pt, currentKey, currentNonce);
+    lastEncryption = { ciphertext, key: currentKey, nonce: currentNonce };
+    ctDisplay.textContent = toHex(ciphertext);
+    ctLen.textContent = `${ciphertext.length} bytes`;
     decryptedDisplay.textContent = '';
     renderXorViz(pt);
   }
 
   refreshKeyNonce();
-  liveEncrypt();
+  renderEncryption();
 
   // Keep this section in sync no matter which section changed the key/nonce.
   onKeyNonce(() => {
     refreshKeyNonce();
-    liveEncrypt();
+    renderEncryption();
   });
 
-  ptInput.addEventListener('input', liveEncrypt);
+  function encryptCurrentText() {
+    if (ptInput.value) advanceNonce();
+    else renderEncryption();
+  }
+  ptInput.addEventListener('input', encryptCurrentText);
 
   $('#btn-regen-key').addEventListener('click', () => setKey(generateKey()));
-  $('#btn-regen-nonce').addEventListener('click', () => setNonce(generateNonce()));
+  $('#btn-regen-nonce').addEventListener('click', advanceNonce);
 
   $('#btn-copy-key').addEventListener('click', () => {
     copyToClipboard(toHex(currentKey), $('#btn-copy-key'));
@@ -241,19 +258,20 @@ function initEncryptDecrypt() {
     copyToClipboard(toHex(currentNonce), $('#btn-copy-nonce'));
   });
 
-  $('#btn-encrypt').addEventListener('click', liveEncrypt);
+  $('#btn-encrypt').addEventListener('click', encryptCurrentText);
 
   $('#btn-decrypt').addEventListener('click', () => {
-    if (!lastCiphertext) return;
-    const pt = decrypt(lastCiphertext, currentKey, currentNonce);
+    if (!lastEncryption) return;
+    const { ciphertext, key, nonce } = lastEncryption;
+    const pt = decrypt(ciphertext, key, nonce);
     decryptedDisplay.textContent = pt;
     decryptedDisplay.classList.add('recovered');
     setTimeout(() => decryptedDisplay.classList.remove('recovered'), 600);
   });
 
   $('#btn-copy-ct').addEventListener('click', () => {
-    if (lastCiphertext) {
-      copyToClipboard(toHex(lastCiphertext), $('#btn-copy-ct'));
+    if (lastEncryption) {
+      copyToClipboard(toHex(lastEncryption.ciphertext), $('#btn-copy-ct'));
     }
   });
 }
@@ -363,7 +381,7 @@ function initKeystreamViz() {
     avalanche.hidden = true;
   });
 
-  $('#btn-new-nonce-ks').addEventListener('click', () => setNonce(generateNonce()));
+  $('#btn-new-nonce-ks').addEventListener('click', advanceNonce);
 
   // Render once on load so the section is never empty.
   renderGrid(baseline);

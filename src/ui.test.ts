@@ -76,6 +76,27 @@ describe('UI integration', () => {
     expect($('#decrypted-display').textContent).toBe(pt);
   });
 
+  it('ordinary encryptions advance the nonce and preserve exact UTF-8 text', () => {
+    const key = $('#key-display').textContent;
+    const seen = new Set([$('#nonce-display').textContent]);
+    const input = $('#plaintext-input') as HTMLTextAreaElement;
+    for (const text of ['Library', '\uFEFFLibrary café 🔐 ', 'Library']) {
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+      const current = $('#nonce-display').textContent;
+      expect(seen.has(current)).toBe(false);
+      seen.add(current);
+      expect($('#key-display').textContent).toBe(key);
+      expect($('#decrypted-display').textContent).toBe('');
+      click('#btn-decrypt');
+      expect($('#decrypted-display').textContent).toBe(text);
+    }
+    click('#btn-encrypt');
+    expect(seen.has($('#nonce-display').textContent)).toBe(false);
+    click('#btn-decrypt');
+    expect($('#decrypted-display').textContent).toBe(input.value);
+  });
+
   it('renders a 64-cell keystream grid on load', () => {
     expect($('#keystream-grid').children).toHaveLength(64);
   });

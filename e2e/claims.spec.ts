@@ -1,4 +1,5 @@
 import { createCipheriv } from 'node:crypto';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -150,8 +151,8 @@ test('Section A: the ciphertext shown is ChaCha20 of the key and nonce shown', a
 
 test('Section A: the XOR exhibit is honest — pt ⊕ ks = ct, and its ct row is the ciphertext', async ({ page }) => {
   await page.goto('.');
-  const { key, nonce } = await keyNonce(page);
   await page.locator('#plaintext-input').fill('ct = pt XOR ks');
+  const { key, nonce } = await keyNonce(page);
 
   const { pt, ks, ct } = await xorRows(page);
   expect(pt).toHaveLength('ct = pt XOR ks'.length);
@@ -173,20 +174,24 @@ test('Section A: the XOR exhibit is honest — pt ⊕ ks = ct, and its ct row is
 
 test('Section A: decrypt round-trips exactly, including multi-byte UTF-8', async ({ page }) => {
   await page.goto('.');
-  const message = 'café — naïve ✓ 🦊';
+  const message = '\uFEFFcafé — naïve ✓ 🦊 ';
   const byteLen = Buffer.byteLength(message, 'utf8');
   expect(byteLen).toBeGreaterThan(message.length); // genuinely multi-byte
 
+  const initial = await keyNonce(page);
   await page.locator('#plaintext-input').fill(message);
   expect(await page.locator('#pt-len').textContent()).toBe(`${byteLen} bytes`);
-  // Encrypting is live, but the button must produce the same thing.
-  const live = await page.locator('#ciphertext-display').textContent();
+  const edited = await keyNonce(page);
   await page.locator('#btn-encrypt').click();
-  expect(await page.locator('#ciphertext-display').textContent()).toBe(live);
-  expect(live).toHaveLength(byteLen * 2);
+  const explicit = await keyNonce(page);
+  expect([edited.key, explicit.key]).toEqual([initial.key, initial.key]);
+  expect(new Set([initial.nonce, edited.nonce, explicit.nonce]).size).toBe(3);
+  const stream = opensslKeystream(explicit.key, explicit.nonce, byteLen);
+  const expected = hexOf([...Buffer.from(message, 'utf8')].map((byte, i) => byte ^ stream[i]!));
+  expect(await page.locator('#ciphertext-display').textContent()).toBe(expected);
 
   await page.locator('#btn-decrypt').click();
-  await expect(page.locator('#decrypted-display')).toHaveText(message);
+  expect(await page.locator('#decrypted-display').textContent()).toBe(message);
 });
 
 test('Section A: emptying the plaintext clears every derived output', async ({ page }) => {
@@ -203,10 +208,25 @@ test('Section A: emptying the plaintext clears every derived output', async ({ p
   await expect(page.locator('#decrypted-display')).toBeEmpty();
 });
 
+for (const width of [380, 1280]) {
+  test(`Section A: ordinary controls pass accessibility checks at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('.');
+    await page.locator('#plaintext-input').fill('Accessibility sample');
+    await page.locator('#btn-decrypt').click();
+    const results = await new AxeBuilder({ page })
+      .include('#section-encrypt')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
 // ─── Section B — keystream + avalanche ────────────────────────────────────────
 
 test('Section B: the keystream grid is the real ChaCha20 block, and Section A visualizes the same bytes', async ({ page }) => {
   await page.goto('.');
+  await page.locator('#plaintext-input').fill('x'.repeat(64));
   const { key, nonce } = await keyNonce(page);
 
   const grid = await keystreamGrid(page);
@@ -216,7 +236,6 @@ test('Section B: the keystream grid is the real ChaCha20 block, and Section A vi
 
   // Cross-path: Section A's keystream row comes from a different code path
   // (@noble/ciphers, arbitrary length) and must be byte-identical for 64 bytes.
-  await page.locator('#plaintext-input').fill('x'.repeat(64));
   const { ks } = await xorRows(page);
   expect(ks).toEqual(grid);
 });

@@ -2,7 +2,7 @@
 import { chacha20 } from '@noble/ciphers/chacha.js';
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const decoder = new TextDecoder('utf-8', { ignoreBOM: true });
 
 /** Encrypt a plaintext string with ChaCha20. Returns ciphertext bytes. */
 export function encrypt(

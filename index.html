@@ -145,7 +145,7 @@
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">ChaCha20 is used in protocols including TLS 1.3. Its safety hinges on one rule: never repeat a nonce under the same key, because reuse exposes plaintext relationships and lets known or chosen plaintext reveal other messages.</p>
+          <p class="cl-hero-why-text">Protocols such as TLS 1.3 use ChaCha20-Poly1305 to encrypt and authenticate messages. Reusing a nonce under the same key exposes relationships between messages and can disclose plaintext.</p>
         </aside>
       </header>
       <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
@@ -184,6 +184,7 @@
       <!-- ═══ Section A — Encrypt / Decrypt Playground ═══ -->
       <div class="section" id="section-encrypt">
         <h2><span class="icon" aria-hidden="true">🔐</span> Encrypt / Decrypt Playground</h2>
+        <p>The playground advances its session nonce for each encryption, including edits. Decrypt uses the key and nonce saved with the displayed ciphertext. Raw ChaCha20 provides no message authentication.</p>
 
         <div class="field-row">
           <span class="field-label">Key</span>
