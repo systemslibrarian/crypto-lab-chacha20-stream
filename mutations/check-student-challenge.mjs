@@ -40,6 +40,15 @@ const owners = {
   '65-byte result accepted': schemaOwner,
   'scored with a query outstanding': 'rejects a result while a query is outstanding, and closes after finish',
   'game stays open after finish': 'rejects a result while a query is outstanding, and closes after finish',
+  'limit checked before length': 'checks type, then length, then the limit, as the kit does',
+  '64-byte chosen message refused': 'accepts exactly 1 and exactly 64 chosen bytes, and four encryptions',
+  '64-byte answer refused': 'accepts exactly 1 and exactly 64 chosen bytes, and four encryptions',
+  'scorer ignores the bytes': 'the same length with one byte changed loses',
+  'scorer accepts a prefix': 'the secret with a byte more or a byte less loses',
+  'win shown with the loss text': 'the exact bytes win, with the page texts',
+  'record leaks the secret': 'the post-game record and transcript hold counts and lengths, never the key, message or keystream',
+  'record miscounts encryptions': 'the post-game record and transcript hold counts and lengths, never the key, message or keystream',
+  'transcript shows the keystream': 'the post-game record and transcript hold counts and lengths, never the key, message or keystream',
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -68,6 +77,17 @@ const mutations = [
   ['65-byte result accepted', [[C, 'raw.length < 1 || raw.length > MAX_CHOSEN_BYTES', 'raw.length < 1 || raw.length > MAX_CHOSEN_BYTES + 1']]],
   ['scored with a query outstanding', [[C, 'if (pending !== 0) return fail(', 'if (false) return fail(']]],
   ['game stays open after finish', [[C, "if (closed) throw new Error('This game is already closed.');", "if (closed && failure) throw new Error('This game is already closed.');"]]],
+  ['limit checked before length', [[C,
+    "          if (arg.length < 1 || arg.length > MAX_CHOSEN_BYTES) throw new RangeError(`A message to encrypt must have 1 to ${MAX_CHOSEN_BYTES} bytes.`);\n          if (encryptions >= ENCRYPT_LIMIT) throw new RangeError(`This game encrypts at most ${ENCRYPT_LIMIT} messages.`);",
+    "          if (encryptions >= ENCRYPT_LIMIT) throw new RangeError(`This game encrypts at most ${ENCRYPT_LIMIT} messages.`);\n          if (arg.length < 1 || arg.length > MAX_CHOSEN_BYTES) throw new RangeError(`A message to encrypt must have 1 to ${MAX_CHOSEN_BYTES} bytes.`);"]]],
+  ['64-byte chosen message refused', [[C, 'arg.length < 1 || arg.length > MAX_CHOSEN_BYTES', 'arg.length < 1 || arg.length >= MAX_CHOSEN_BYTES']]],
+  ['64-byte answer refused', [[C, 'raw.length < 1 || raw.length > MAX_CHOSEN_BYTES', 'raw.length < 1 || raw.length >= MAX_CHOSEN_BYTES']]],
+  ['scorer ignores the bytes', [[C, 'const won = guess.length === secretBytes.length && guess.every((byte, index) => byte === secretBytes[index]);', 'const won = guess.length === secretBytes.length;']]],
+  ['scorer accepts a prefix', [[C, 'const won = guess.length === secretBytes.length && guess.every((byte, index) => byte === secretBytes[index]);', 'const won = guess.every((byte, index) => byte === secretBytes[index]);']]],
+  ['win shown with the loss text', [[C, "detail: won ? 'Your bytes are exactly the secret five-word message.'", "detail: won ? 'Your bytes are not exactly the secret five-word message.'"]]],
+  ['record leaks the secret', [[C, 'record: { construction: mode, encryptions, length: secretBytes.length }', 'record: { construction: mode, encryptions, length: secretBytes.length, secret }']]],
+  ['record miscounts encryptions', [[C, 'record: { construction: mode, encryptions, length: secretBytes.length }', 'record: { construction: mode, encryptions: ENCRYPT_LIMIT, length: secretBytes.length }']]],
+  ['transcript shows the keystream', [[C, 'output: `nonce ${out.nonce.slice(0, 8)}…`', 'output: `nonce ${out.nonce.slice(0, 8)}… ${out.ciphertext}`']]],
 ];
 
 const evidence = {

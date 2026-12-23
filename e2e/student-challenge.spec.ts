@@ -4,8 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 const SOLUTION = `def recover(oracle) -> bytes:
     target = oracle.target(None)
     ciphertext = bytes.fromhex(target["ciphertext"])
+    # Zero bytes XOR keystream = keystream: the reply is the keystream itself.
     chosen = oracle.encrypt(bytes(len(ciphertext)))
     keystream = bytes.fromhex(chosen["ciphertext"])
+    # (message XOR keystream) XOR keystream = message.
     return xor(ciphertext, keystream)
 `;
 
@@ -76,6 +78,57 @@ test.describe('Python Challenge', () => {
     await select(page, 'chacha-fresh');
     await page.locator('#student-code').fill(SOLUTION);
     expect(await runBatch(page, 10)).toBe(0);
+    // Control: the same program without the key idea (it encrypts 0x01 bytes, not zero bytes) loses on the reused nonce too.
+    const control = SOLUTION.replace('oracle.encrypt(bytes(len(ciphertext)))', "oracle.encrypt(b'\\x01' * len(ciphertext))");
+    expect(control).not.toBe(SOLUTION);
+    await select(page, 'chacha-reused');
+    await page.locator('#student-code').fill(control);
+    expect(await runBatch(page, 10)).toBe(0);
+  });
+
+  test('the page converts values as the kit does: bytearray and helpers work, lists and a missing argument are refused', async ({ page }) => {
+    await enter(page);
+    await select(page, 'chacha-reused');
+    await page.locator('#student-code').fill([
+      'def recover(oracle) -> bytes:',
+      '    c = hex(oracle.target(None)["ciphertext"])',
+      '    k = hex(oracle.encrypt(bytearray(fill(len(c))))["ciphertext"])',
+      '    return bytearray(xor(c, k))',
+      '',
+    ].join('\n'));
+    expect(await runBatch(page, 10)).toBe(10);
+    for (const [source, message] of [
+      ['def recover(oracle) -> bytes:\n    oracle.encrypt([0, 0, 0])\n    return b"x"\n', 'encrypt expects one bytes value, for example oracle.encrypt(bytes(8)).'],
+      ['def recover(oracle) -> bytes:\n    oracle.target()\n    return b"x"\n', 'Call target(None), with None as its only argument.'],
+      ['def recover(oracle) -> bytes:\n    for _ in range(5):\n        oracle.encrypt(b"a")\n    return b"x"\n', 'This game encrypts at most 4 messages.'],
+    ] as const) {
+      await page.locator('#student-code').fill(source);
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+      await expect(page.locator('#student-state')).toContainText(message);
+      await expect(page.locator('#student-completed')).toHaveText('0');
+    }
+  });
+
+  test('a Challenge link lands below the sticky header, and code shows -> as two characters', async ({ page }) => {
+    await enter(page);
+    await page.waitForTimeout(500);
+    const header = await page.locator('.cl-topbar').boundingBox();
+    const title = await page.locator('#challenge h2').boundingBox();
+    expect(header).not.toBeNull();
+    expect(title!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    await page.goto('./');
+    await page.locator('.challenge-callout a').click();
+    await page.waitForTimeout(500);
+    const afterClick = await page.locator('#challenge h2').boundingBox();
+    expect(afterClick!.y).toBeGreaterThanOrEqual(header!.height);
+    for (const selector of ['#student-code', '#challenge']) {
+      expect(await page.locator(selector).evaluate((node) => getComputedStyle(node).fontVariantLigatures)).toBe('none');
+    }
+    // Python lines never wrap in the editor or the worked solution: a wrapped line would look less indented.
+    for (const selector of ['#student-code', 'pre:has(#student-worked-code)']) {
+      expect(await page.locator(selector).first().evaluate((node) => getComputedStyle(node).whiteSpace)).toBe('pre');
+    }
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicates are ignored', async ({ page }) => {

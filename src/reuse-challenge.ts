@@ -1,12 +1,15 @@
 /**
- * Nonce-reuse challenge for the student Attack Challenge (GAME-SEARCH).
+ * Nonce-reuse game for the student Challenge.
  *
- * Each game draws a fresh ChaCha20 key and a secret message, and shows its
- * ciphertext. The program may have the same sender encrypt messages of its
- * choice, and must return the secret message bytes exactly.
+ * Each game draws a fresh ChaCha20 key, target nonce and secret message, and
+ * shows the target nonce and ciphertext. The program may have the same sender
+ * encrypt messages of its choice, and must return the secret message bytes exactly.
  *
  *   reused  the sender encrypts everything under one (key, nonce): keystream reuse
- *   fresh   the sender draws a fresh 96-bit nonce for every message (the control)
+ *   fresh   the sender draws a fresh 96-bit nonce for every message (the fixed version, the control)
+ *
+ * Every text a student sees is also in python/fixtures/messages.json, which the
+ * kit's game uses too; both test suites compare against that file.
  */
 import type { StudentGame, StudentQuery } from 'crypto-lab-hidden-bit/experiments';
 import { getKeystream, toHex } from './cipher';
@@ -66,21 +69,21 @@ export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatf
   const parseResult = (raw: unknown): Uint8Array => {
     checkOpen();
     if (!(raw instanceof Uint8Array)) return fail(new TypeError('Return the secret message as bytes.'));
-    if (raw.length < 1 || raw.length > MAX_CHOSEN_BYTES) return fail(new TypeError(`Return 1 to ${MAX_CHOSEN_BYTES} secret-message bytes.`));
+    if (raw.length < 1 || raw.length > MAX_CHOSEN_BYTES) return fail(new TypeError(`Return the secret message as 1 to ${MAX_CHOSEN_BYTES} bytes.`));
     return raw.slice();
   };
   return {
     oracles: Object.freeze({
       target: async (arg: unknown) => {
         checkOpen();
-        if (arg !== null) return fail(new TypeError('Call target(null).'));
+        if (arg !== null) return fail(new TypeError('Call target(None), with None as its only argument.'));
         return { ...target };
       },
       encrypt: async (arg: unknown) => {
         checkOpen();
         let message: Uint8Array;
         try {
-          if (!(arg instanceof Uint8Array)) throw new TypeError('encrypt expects a Uint8Array.');
+          if (!(arg instanceof Uint8Array)) throw new TypeError('encrypt expects one bytes value, for example oracle.encrypt(bytes(8)).');
           if (arg.length < 1 || arg.length > MAX_CHOSEN_BYTES) throw new RangeError(`A message to encrypt must have 1 to ${MAX_CHOSEN_BYTES} bytes.`);
           if (encryptions >= ENCRYPT_LIMIT) throw new RangeError(`This game encrypts at most ${ENCRYPT_LIMIT} messages.`);
           encryptions += 1;
@@ -112,7 +115,7 @@ export async function createReuseChallenge(mode: NonceMode, platform: ReusePlatf
       return {
         won,
         title: won ? 'Secret message recovered exactly' : 'Not the secret message',
-        detail: won ? 'The returned bytes match the sampled five-word message.' : 'The returned bytes do not match the sampled message.',
+        detail: won ? 'Your bytes are exactly the secret five-word message.' : 'Your bytes are not exactly the secret five-word message.',
         queries: transcript.map((q) => ({ ...q })),
         record: { construction: mode, encryptions, length: secretBytes.length },
       };

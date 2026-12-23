@@ -1077,7 +1077,20 @@ footer .verse {
   --student-display: var(--sans);
   margin-top: 2rem;
   min-width: 0;
+  /* The same card as the page's other sections. */
+  padding: clamp(.85rem, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  /* A #challenge or #share= link scrolls here: keep the heading below the sticky header. */
+  scroll-margin-top: 5rem;
 }
+/* Code fonts must not join ->, == or <= into one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Python code must not wrap: a wrapped line looks like a line with less indentation. */
+#challenge #student-code, #challenge .student-reference-code:not(#student-output) { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
 :where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
 #challenge.student-workspace button { background-image: none; }
 #challenge.student-workspace select { appearance: auto; background-image: none; }

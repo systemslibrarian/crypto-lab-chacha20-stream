@@ -23,7 +23,7 @@ A plain-language primer opens the page — defining stream cipher, key, nonce, k
 2. **Keystream visualizer** — 64 bytes shown as a color-coded grid (colour encodes byte *value* only, not meaning) that changes completely when you regenerate the nonce, with an **avalanche readout** quantifying how many of the 512 keystream bits flipped (~50% for an ideal cipher). A **single-bit avalanche** control flips one nonce bit and shows the before/after keystreams side by side, changed cells flagged, so diffusion is felt rather than reported.
 3. **Quarter-round stepper** — step or auto-play through all 80 quarter-rounds, watching the 4×4 state matrix mutate cell-by-cell. The four words being mixed are highlighted and labeled `a b c d`, each round is marked column or diagonal, and a **plain-English narration** describes what the current Add–Rotate–XOR step actually does and why alternating column/diagonal rounds produce diffusion.
 4. **Nonce-reuse attack demo** — encrypt two messages with the same key+nonce, see how XORing the ciphertexts cancels the keystream, then **crib-drag**: guess one plaintext and watch the other reappear character-by-character, with no key involved.
-5. **Challenge** — write `recover(oracle) -> bytes` in Python, run it against fresh nonce-reuse and control games, and compare exact-recovery rates and Wilson intervals.
+5. **Challenge** — write `recover(oracle) -> bytes` in Python, run it against games with a reused nonce and with a new nonce for every message, and compare the success rates and their Wilson intervals.
 
 ## What Can Go Wrong
 
@@ -72,7 +72,7 @@ The suite has six layers, all run in CI before every deploy:
 - **Crypto correctness** (`src/chacha20.test.ts`) — verifies the hand-rolled engine against the RFC 8439 §2.1.1 quarter-round and §2.3.2 block test vectors, cross-checks the keystream byte-for-byte against `@noble/ciphers` across multiple blocks, and confirms the encrypt/decrypt round-trip, the two-time-pad XOR property, and the crib-drag recovery.
 - **UI integration** (`src/ui.test.ts`) — boots the real UI against `index.html` in a headless DOM and drives every section the way a user would, catching DOM-wiring regressions.
 - **Rendered claims** (`e2e/claims.spec.ts`) — drives the production build in Chromium and re-derives every number the page shows. The keystream grid, the Section A XOR exhibit and the fully stepped quarter-round matrix must agree with each other *and* with OpenSSL's ChaCha20 (`node:crypto`), a third implementation sharing no code with this demo. Each avalanche percentage must equal its own bit count over 512, the highlighted cells must be exactly the bytes that changed, and the nonce-reuse leak must equal both `ct1 ⊕ ct2` and `pt1 ⊕ pt2`.
-- **Python kit** (`python/tests/test_kit.py`) — checks the native oracle and solution, fail-closed validation, shared helpers and the multi-block RFC fixture.
+- **Python kit** (`python/tests/test_kit.py`, run by `npm test` through `src/python-kit.test.ts` when Python 3.10 or newer is installed) — 23 tests: the RFC vectors, every rule, limit and refusal text of the game, the separate process that holds the game, the time and call limits, and `run_game.py` as a command.
 - **Challenge and reading** (`e2e/student-challenge.spec.ts`, `e2e/reading.spec.ts`) — drives the Python worker through results, lifecycle and named errors, and pins the visible source list outside `<main>`.
 - **Accessibility** (`e2e/a11y.spec.ts`) — axe-core WCAG 2.1 A/AA scan of the production build in both themes, with every section driven and every disclosure expanded.
 
@@ -93,18 +93,27 @@ The source-linked research section has a separate 6/7/20-round prefix trace usin
 
 ## Challenge
 
-Students write their own nonce-reuse attack in Python, in the shared Crypto Lab
-runner pinned to commit `b70969fc88ded0ca8c983a9d1874f720072fbbd8` and
-Pyodide 314.0.8. Each game hides a generated message under a fresh ChaCha20 key;
-the program may have the same sender encrypt chosen bytes and must return the
-secret as exact bytes. A downloadable kit mirrors the browser game under
-[`python/`](python/).
+Students write their own nonce-reuse attack in Python, in the page, in the
+shared Crypto Lab runner pinned to commit
+`b70969fc88ded0ca8c983a9d1874f720072fbbd8` with Pyodide 314.0.8.
 
-- **Reused (key, nonce):** encrypting zeros returns the keystream, and every
-  message is recovered.
-- **Fresh nonce per message (control):** the same program recovers none.
+- **What the program gets:** `def recover(oracle) -> bytes:`. `oracle.target(None)`
+  returns the target nonce and the ciphertext of a secret message, as hex text.
+  `oracle.encrypt(message)` encrypts 1 to 64 chosen bytes under the same key, at
+  most four times per game.
+- **What it must return:** the secret message as bytes. Each game draws a new
+  key, target nonce and message (five words from a list of 32, 29 to 39 bytes);
+  only exactly these bytes win.
+- **Reused nonce:** the sender uses the target nonce for every chosen message.
+  Encrypting zero bytes returns the keystream, and the worked program wins every
+  game.
+- **Fixed (control):** a new random nonce for every chosen message. The same
+  program wins in practice never (at most 2^−232 per game); a program that only
+  guesses words wins at most about 1 game in 3 million.
 
-The game, predictions and mutation evidence are described in
+The kit in [`python/`](python/) plays the same game on a student's computer: the
+program runs in a separate process, with the page's limits and texts. The game,
+the predictions and the checks are described in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## Primary Sources

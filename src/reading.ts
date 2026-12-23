@@ -61,7 +61,7 @@ export const READING_DATA = {
       { paper: 'puncturing', why: 'The paper’s reduced-round differential-linear results and cost estimates are the subject of the research trace; they are not a break of full ChaCha20.' },
     ],
     challenge: [
-      { paper: 'rfc8439', why: 'The stream-cipher equation and nonce-uniqueness rule explain why chosen zero bytes reveal a repeated keystream.' },
+      { paper: 'rfc8439', why: 'The RFC encrypts by XORing the message with a keystream, and it says that a nonce must never repeat with the same key. Together, these explain why zero bytes encrypted under a reused nonce show the keystream.' },
     ],
   },
   labels: {
