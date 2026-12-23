@@ -1,0 +1,45 @@
+[
+  {
+    "label": "Stream-cipher construction",
+    "citation": "Daniel J. Bernstein, “ChaCha, a variant of Salsa20,” author manuscript, 28 January 2008.",
+    "doi": null,
+    "officialSource": "https://cr.yp.to/chacha/chacha-20080128.pdf",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Author manuscript without a DOI; the link is the author’s stable publication URL.",
+    "catalogId": "CL10203",
+    "checkedUtc": "2026-12-11",
+    "note": "Stream-cipher construction: The construction manuscript motivates ChaCha’s changes to Salsa20 and describes its quarter-round and full-round structure."
+  },
+  {
+    "label": "ChaCha20 encryption and vectors, Challenge",
+    "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018.",
+    "doi": "10.17487/rfc8439",
+    "catalogId": "CL18605",
+    "checkedUtc": "2026-12-11",
+    "note": "ChaCha20 encryption and vectors: The IETF specification defines the state, block function, encryption operation, test vectors and nonce-uniqueness requirement used by this exhibit. Challenge: The RFC encrypts by XORing the message with a keystream, and it says that a nonce must never repeat with the same key. Together, these explain why zero bytes encrypted under a reused nonce show the keystream."
+  },
+  {
+    "label": "Implementation attack boundaries",
+    "citation": "Alexandre Adomnicai, Jacques J. A. Fournier and Laurent Masson, “Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round,” Lecture Notes in Computer Science, 2017, pp. 65–84.",
+    "doi": "10.1007/978-3-319-71667-1_4",
+    "catalogId": "CL4392",
+    "checkedUtc": "2026-12-11",
+    "note": "Implementation attack boundaries: The physical side-channel study is the reason the ARX explanation stops short of claiming end-to-end side-channel resistance."
+  },
+  {
+    "label": "Implementation attack boundaries",
+    "citation": "S.V. Dilip Kumar, Sikhar Patranabis, Jakub Breier, Debdeep Mukhopadhyay, Shivam Bhasin, Anupam Chattopadhyay and Anubhab Baksi, “A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20,” 2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC), 2017, pp. 33–40.",
+    "doi": "10.1109/fdtc.2017.14",
+    "catalogId": "CL4391",
+    "checkedUtc": "2026-12-11",
+    "note": "Implementation attack boundaries: The fault model and experiments show that implementation attacks must be scoped separately from ordinary full-round cryptanalysis."
+  },
+  {
+    "label": "Reduced-round research trace",
+    "citation": "Antonio Flórez-Gutiérrez and Yosuke Todo, “Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing,” Lecture Notes in Computer Science, 2025, pp. 427–457.",
+    "doi": "10.1007/978-3-031-91107-1_15",
+    "catalogId": "CL2879",
+    "checkedUtc": "2026-12-11",
+    "note": "Reduced-round research trace: The paper’s reduced-round differential-linear results and cost estimates are the subject of the research trace; they are not a break of full ChaCha20."
+  }
+]

@@ -49,13 +49,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the AES block-cipher modes ChaCha20 is the software-friendly alternative to.
-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — the one-time pad and two-time-pad / crib-dragging attack the nonce-reuse demo mirrors.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — AES-GCM / AES-GCM-SIV nonce-misuse resistance, the AEAD counterpart to ChaCha20's nonce hazard.
-- [crypto-lab-poly1305-mac](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) — Poly1305, the MAC paired with ChaCha20 to make the authenticated ChaCha20-Poly1305 AEAD.
-- [crypto-lab-shadow-vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) — applied file encryption using ChaCha20-Poly1305 with Argon2id.
-
 ## Development
 
 ```bash
@@ -116,10 +109,29 @@ program runs in a separate process, with the page's limits and texts. The game,
 the predictions and the checks are described in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
-## Primary Sources
+## Further Reading
 
-- **Stream-cipher construction:** Daniel J. Bernstein, “ChaCha, a variant of Salsa20,” author manuscript, 28 January 2008 — [official source](https://cr.yp.to/chacha/chacha-20080128.pdf) (no DOI).
-- **ChaCha20 encryption, vectors and Challenge:** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018 — [doi:10.17487/rfc8439](https://doi.org/10.17487/rfc8439).
-- **Implementation attack boundaries:** Alexandre Adomnicai, Jacques J. A. Fournier and Laurent Masson, “Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round,” Lecture Notes in Computer Science, 2017, pp. 65–84 — [doi:10.1007/978-3-319-71667-1_4](https://doi.org/10.1007/978-3-319-71667-1_4).
-- **Implementation attack boundaries:** S.V. Dilip Kumar, Sikhar Patranabis, Jakub Breier, Debdeep Mukhopadhyay, Shivam Bhasin, Anupam Chattopadhyay and Anubhab Baksi, “A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20,” 2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC), 2017, pp. 33–40 — [doi:10.1109/fdtc.2017.14](https://doi.org/10.1109/fdtc.2017.14).
-- **Reduced-round research trace:** Antonio Flórez-Gutiérrez and Yosuke Todo, “Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing,” Lecture Notes in Computer Science, 2025, pp. 427–457 — [doi:10.1007/978-3-031-91107-1_15](https://doi.org/10.1007/978-3-031-91107-1_15).
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Stream-cipher construction.** Daniel J. Bernstein, “ChaCha, a variant of Salsa20,” author manuscript, 28 January 2008. [Official source (no DOI)](https://cr.yp.to/chacha/chacha-20080128.pdf). Stream-cipher construction: The construction manuscript motivates ChaCha’s changes to Salsa20 and describes its quarter-round and full-round structure.
+- **ChaCha20 encryption and vectors, Challenge.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/rfc8439](https://doi.org/10.17487/rfc8439). ChaCha20 encryption and vectors: The IETF specification defines the state, block function, encryption operation, test vectors and nonce-uniqueness requirement used by this exhibit. Challenge: The RFC encrypts by XORing the message with a keystream, and it says that a nonce must never repeat with the same key. Together, these explain why zero bytes encrypted under a reused nonce show the keystream.
+- **Implementation attack boundaries.** Alexandre Adomnicai, Jacques J. A. Fournier and Laurent Masson, “Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round,” Lecture Notes in Computer Science, 2017, pp. 65–84. [doi:10.1007/978-3-319-71667-1_4](https://doi.org/10.1007/978-3-319-71667-1_4). Implementation attack boundaries: The physical side-channel study is the reason the ARX explanation stops short of claiming end-to-end side-channel resistance.
+- **Implementation attack boundaries.** S.V. Dilip Kumar, Sikhar Patranabis, Jakub Breier, Debdeep Mukhopadhyay, Shivam Bhasin, Anupam Chattopadhyay and Anubhab Baksi, “A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20,” 2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC), 2017, pp. 33–40. [doi:10.1109/fdtc.2017.14](https://doi.org/10.1109/fdtc.2017.14). Implementation attack boundaries: The fault model and experiments show that implementation attacks must be scoped separately from ordinary full-round cryptanalysis.
+- **Reduced-round research trace.** Antonio Flórez-Gutiérrez and Yosuke Todo, “Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing,” Lecture Notes in Computer Science, 2025, pp. 427–457. [doi:10.1007/978-3-031-91107-1_15](https://doi.org/10.1007/978-3-031-91107-1_15). Reduced-round research trace: The paper’s reduced-round differential-linear results and cost estimates are the subject of the research trace; they are not a break of full ChaCha20.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [Poly1305 MAC](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/)
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+
+<!-- END GENERATED RELATED DEMOS -->

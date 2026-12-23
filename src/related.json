@@ -1,0 +1,8 @@
+[
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "otp-vault", "title": "OTP Vault" },
+  { "id": "nonce-guard", "title": "Nonce Guard" },
+  { "id": "poly1305-mac", "title": "Poly1305 MAC" },
+  { "id": "shadow-vault", "title": "Shadow Vault" },
+  { "id": "noise-pipe", "title": "Noise Pipe" }
+]

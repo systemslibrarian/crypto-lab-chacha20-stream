@@ -149,16 +149,26 @@
         </aside>
       </header>
       <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#section-encrypt"><span class="exhibit-strip-num" aria-hidden="true">01</span> Encrypt / Decrypt Playground</a></li>
+          <li><a class="exhibit-strip-item" href="#section-keystream"><span class="exhibit-strip-num" aria-hidden="true">02</span> Keystream Visualizer</a></li>
+          <li><a class="exhibit-strip-item" href="#section-qr"><span class="exhibit-strip-num" aria-hidden="true">03</span> Quarter-Round Stepper</a></li>
+          <li><a class="exhibit-strip-item" href="#section-nonce-reuse"><span class="exhibit-strip-num" aria-hidden="true">04</span> Nonce Reuse Attack Demo</a></li>
+          <li><a class="exhibit-strip-item" href="#section-info"><span class="exhibit-strip-num" aria-hidden="true">05</span> Learn More</a></li>
+          <li><a class="exhibit-strip-item" href="#reduced-chacha"><span class="exhibit-strip-num" aria-hidden="true">06</span> Research context: reduced-round ChaCha</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
+      </nav>
       <!-- in-page theme toggle: hidden by shared topbar CSS, kept for lab theme JS -->
       <button id="theme-toggle" aria-label="Switch to light mode">🌙</button>
 
       <!-- main landmark; also the skip link's target (the header's href="#app"). -->
       <main id="app">
 
-      <span class="badge">crypto-lab interactive demo</span>
-
       <!-- ═══ Plain-language preamble — the one idea a newcomer needs first ═══ -->
       <div class="section primer" id="section-primer">
+        <span class="badge">crypto-lab interactive demo</span>
         <h2><span class="icon" aria-hidden="true">🧭</span> Start here: what is a stream cipher?</h2>
         <p class="primer-lead">
           A <strong>stream cipher</strong> turns a secret <strong>key</strong> plus a
@@ -409,14 +419,6 @@
         </div>
       </details>
 
-      <!-- Cross-links -->
-      <nav class="cross-links" aria-label="Related crypto-lab demos">
-        <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a>
-        <a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a>
-      </nav>
-
       <section class="research-context" id="reduced-chacha" aria-labelledby="chacha-research-heading" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7">
 <h2 id="chacha-research-heading">Research context: reduced-round ChaCha</h2>
 <p><a style="color:inherit;text-decoration:underline" href="https://eprint.iacr.org/2025/437" target="_blank" rel="noopener noreferrer">EUROCRYPT 2025: Improved Cryptanalysis of ChaCha — Beating PNBs with Bit Puncturing</a> studies differential-linear attacks on 6, 7 and 7.5 rounds. Its reported costs are paper estimates, not browser measurements. This does not break the full 20-round ChaCha20 construction.</p>
@@ -427,12 +429,39 @@
       <div id="challenge-host"></div>
 </main>
 
-      <section id="lecture-reading" class="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
 
-      <footer>
-        <p>Part of <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a></p>
-        <p>Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">aes-modes</a> · <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">otp-vault</a> · <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">nonce-guard</a> · <a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">poly1305-mac</a> · <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">shadow-vault</a></p>
-        <p class="verse">"Whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</p>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Stream-cipher construction.</strong> Daniel J. Bernstein, “ChaCha, a variant of Salsa20,” author manuscript, 28 January 2008. <a href="https://cr.yp.to/chacha/chacha-20080128.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Stream-cipher construction: The construction manuscript motivates ChaCha’s changes to Salsa20 and describes its quarter-round and full-round structure.</li>
+      <li><strong>ChaCha20 encryption and vectors, Challenge.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/rfc8439" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc8439</a>. ChaCha20 encryption and vectors: The IETF specification defines the state, block function, encryption operation, test vectors and nonce-uniqueness requirement used by this exhibit. Challenge: The RFC encrypts by XORing the message with a keystream, and it says that a nonce must never repeat with the same key. Together, these explain why zero bytes encrypted under a reused nonce show the keystream.</li>
+      <li><strong>Implementation attack boundaries.</strong> Alexandre Adomnicai, Jacques J. A. Fournier and Laurent Masson, “Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round,” Lecture Notes in Computer Science, 2017, pp. 65–84. <a href="https://doi.org/10.1007/978-3-319-71667-1_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-71667-1_4</a>. Implementation attack boundaries: The physical side-channel study is the reason the ARX explanation stops short of claiming end-to-end side-channel resistance.</li>
+      <li><strong>Implementation attack boundaries.</strong> S.V. Dilip Kumar, Sikhar Patranabis, Jakub Breier, Debdeep Mukhopadhyay, Shivam Bhasin, Anupam Chattopadhyay and Anubhab Baksi, “A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20,” 2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC), 2017, pp. 33–40. <a href="https://doi.org/10.1109/fdtc.2017.14" target="_blank" rel="noopener noreferrer">doi:10.1109/fdtc.2017.14</a>. Implementation attack boundaries: The fault model and experiments show that implementation attacks must be scoped separately from ordinary full-round cryptanalysis.</li>
+      <li><strong>Reduced-round research trace.</strong> Antonio Flórez-Gutiérrez and Yosuke Todo, “Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing,” Lecture Notes in Computer Science, 2025, pp. 427–457. <a href="https://doi.org/10.1007/978-3-031-91107-1_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-91107-1_15</a>. Reduced-round research trace: The paper’s reduced-round differential-linear results and cost estimates are the subject of the research trace; they are not a break of full ChaCha20.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">Poly1305 MAC</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p class="footer-links">Part of <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab</a></p>
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
 
     </div>
