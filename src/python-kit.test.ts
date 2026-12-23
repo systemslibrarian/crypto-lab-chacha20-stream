@@ -45,6 +45,10 @@ describe('panel texts', () => {
       expect(text).toContain(`at most ${ENCRYPT_LIMIT}`);
     }
     expect(PYTHON_STARTER).toContain(`1 to ${MAX_CHOSEN_BYTES} bytes,\n    # at most ${ENCRYPT_LIMIT} calls`);
+    // The shared Python runner stops a game after 1,024 oracle requests; the kit uses the same limit.
+    expect(readFileSync('node_modules/crypto-lab-hidden-bit/src/student/python/runtime.ts', 'utf8')).toContain('seen.size >= 1_024');
+    expect(read('run_game.py')).toContain('MAX_REQUESTS = 1_024 ');
+    expect(BUDGET).toContain('at most 1,024 in one game');
     expect(INPUT_HINT).toContain(`list of ${WORDS.length} words`);
     expect(INPUT_HINT).toContain('(29 to 39 bytes)');
     const lengths = WORDS.map((word) => word.length);

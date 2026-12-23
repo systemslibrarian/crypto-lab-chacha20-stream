@@ -26,7 +26,8 @@ Your program is `def recover(oracle) -> bytes:`. The oracle has two methods:
 
 - `oracle.target(None)` returns a dict `{"nonce": ..., "ciphertext": ...}` with
   the target nonce and the encrypted secret message, both as hex text. You may
-  call it as often as you like.
+  call it as often as you need (all oracle calls together: at most 1,024 in one
+  game).
 - `oracle.encrypt(message)` encrypts bytes that you choose, with the same key,
   and returns the same kind of dict. Each message has 1 to 64 bytes, and you may
   call `encrypt` at most 4 times in one game.

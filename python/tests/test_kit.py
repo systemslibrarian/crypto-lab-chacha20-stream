@@ -184,6 +184,23 @@ class GameRules(unittest.TestCase):
                 action()
             self.assertEqual(str(caught.error), MESSAGES["length"])
 
+    def test_every_refusal_is_sticky(self):
+        # After any refused call or answer, even target(None) is refused with the same text.
+        for action in (
+            lambda game: game.target(1),
+            lambda game: game.encrypt("text"),
+            lambda game: game.encrypt(b""),
+            lambda game: game.finish("text"),
+            lambda game: game.finish(b""),
+            lambda game: game.finish(b"x" * 65),
+        ):
+            game = zero_game()
+            first = refusal(action, game)
+            self.assertEqual(refusal(lambda g: g.target(None), game), first)
+
+    def test_helper_xor_matches_the_recovery_equation(self):
+        self.assertEqual(xor(bytes.fromhex("1020ff"), bytes.fromhex("010203")), bytes.fromhex("1122fc"))
+
     def test_answers(self):
         self.assertEqual(refusal(lambda game: game.finish("river lantern copper lantern pocket")), MESSAGES["answerType"])
         self.assertEqual(refusal(lambda game: game.finish(list(SECRET))), MESSAGES["answerType"])

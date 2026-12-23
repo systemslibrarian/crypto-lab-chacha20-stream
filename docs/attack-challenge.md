@@ -19,7 +19,8 @@ spaces (29 to 39 bytes). The sender encrypts the message with ChaCha20 (RFC 8439
 block counter 0) under the key and the target nonce.
 
 - `oracle.target(None)` returns the target nonce and ciphertext as hex text. It
-  may be called as often as the program likes.
+  may be called as often as the program needs; all oracle calls together are
+  limited to 1,024 in one game.
 - `oracle.encrypt(message)` encrypts 1 to 64 chosen bytes under the same key and
   returns their nonce and ciphertext as hex text. A game allows at most four
   calls.

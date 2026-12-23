@@ -1,11 +1,11 @@
 {
-  "recordedAt": "2026-12-23T13:22:59.928Z",
+  "recordedAt": "2026-12-23T15:48:43.418Z",
   "baselinePassed": 16,
   "baselineBuildPassed": true,
   "validationCommand": "npm run build",
   "baselineBundle": {
-    "file": "dist/assets/index-CYGOtDwK.js",
-    "sha256": "54b2f0c42db6e1f5664ec26a7104c7c54ee3695d53a5cb510c4d6a0e5c6e5b27"
+    "file": "dist/assets/index-BsYDg1jc.js",
+    "sha256": "43ef44b5b839dec9f6b6098b16baf1735edbecc20ef33bc236efca9a01fe1052"
   },
   "sources": {
     "src/reuse-challenge.ts": "13bcc0ee28d35c6f6b3cdc66b2958feeace9ea083ab83b26b6c1276730bc53cb"
@@ -23,7 +23,7 @@
       "name": "scorer accepts any answer",
       "owner": "nonce-reuse challenger encrypts the secret with RFC 8439 ChaCha20 under the drawn key and nonce",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:61:96\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:61:96\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "the win rule: exactly the secret message bytes the same length with one byte changed loses",
@@ -33,8 +33,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-Da0kgeIf.js",
-        "sha256": "61a6f873cbb154524b584bdd9b51769e8be651e118dd5cb6b444291ce4f3f459"
+        "file": "dist/assets/index-B6kt0r61.js",
+        "sha256": "96a6414270309621c32ea304192e9b336acca4c67d935f784e75ba787cc89d43"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "77b57a1c3d6d294ac3d655902e094c9af39aa77eecea43a01644e71287041eed"
@@ -45,7 +45,7 @@
       "name": "control reuses the nonce",
       "owner": "nonce-reuse challenger fresh: every encryption draws a new nonce from the platform",
       "failureMessages": [
-        "AssertionError: expected '090909090909090909090909' to be '424242424242424242424242' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:76:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '090909090909090909090909' to be '424242424242424242424242' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:76:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked program recovers no message under fresh nonces"
@@ -53,8 +53,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-Di90DScc.js",
-        "sha256": "c5914e50dcbe9674d1c54fcff04da2da13b13415e8c3c3a942af5580d655d234"
+        "file": "dist/assets/index-ClcpFfxB.js",
+        "sha256": "ed0d209571923ccc033feeac8692b9e3769aee66f2d28a22352a66c46718ff9f"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "e30b7ef58a927c5a9cdfcfe9dd153e1d228b93953700c791febc4d8acf22e3e0"
@@ -65,7 +65,7 @@
       "name": "reused exercise uses fresh nonces",
       "owner": "nonce-reuse challenger reused: the sender encrypts chosen bytes under the target’s own nonce",
       "failureMessages": [
-        "AssertionError: expected '424242424242424242424242' to be '090909090909090909090909' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:68:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '424242424242424242424242' to be '090909090909090909090909' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:68:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "the win rule: exactly the secret message bytes the post-game record and transcript hold counts and lengths, never the key, message or keystream",
@@ -74,8 +74,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-Djx9d_o3.js",
-        "sha256": "2167ebf935d520d8018af02279840b9e1d94c6c4b2f612615147edf7b4798b97"
+        "file": "dist/assets/index-DPWkm3Y_.js",
+        "sha256": "6ac8e701cd71b3fe041b889462201e2fcd2686fa33775d549c9c870015cc9330"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "e442bb325ebfde65306790d7db10dabf92bb89c84539a6ac9d0544a3f9a4de6e"
@@ -86,7 +86,7 @@
       "name": "word choice biased",
       "owner": "nonce-reuse challenger picks five words, one per random byte, by its low 5 bits",
       "failureMessages": [
-        "AssertionError: expected 'river river lantern velvet thunder' to be 'river lantern copper lantern pocket' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:45:48\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file"
+        "AssertionError: expected 'river river lantern velvet thunder' to be 'river lantern copper lantern pocket' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:45:48\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file"
       ],
       "otherFailures": [
         "nonce-reuse challenger encrypts the secret with RFC 8439 ChaCha20 under the drawn key and nonce",
@@ -96,8 +96,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-D8iCAYa9.js",
-        "sha256": "56c565847a1425dbde90a9e73291a63b36b420aa69011176fb5eb919c5e58ae0"
+        "file": "dist/assets/index-C3kaAtWz.js",
+        "sha256": "4db7ffac1a908e206caa362957e6a4ac6eea332e217d66a8c81240e5757fbf8e"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "4f206251d45cd9f7c48504856bc79e5d6dd5d79fd6df1e36b1bf270d14f21e94"
@@ -108,7 +108,7 @@
       "name": "target not encrypted under its nonce",
       "owner": "nonce-reuse challenger encrypts the secret with RFC 8439 ChaCha20 under the drawn key and nonce",
       "failureMessages": [
-        "AssertionError: expected '\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\u0003u…' to be 'river lantern copper lantern pocket' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:58:45\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\u0003u…' to be 'river lantern copper lantern pocket' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:58:45\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "the win rule: exactly the secret message bytes the post-game record and transcript hold counts and lengths, never the key, message or keystream",
@@ -117,8 +117,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-r4YQIsNL.js",
-        "sha256": "c00b6a9db643890dbc84e120fc0883dd9a833958bf3e6d46ffda4a897ea09f80"
+        "file": "dist/assets/index-ljDsSEbj.js",
+        "sha256": "270241a2ea2ae8cecda28564bbbcc20580c005c8b5e5f6ccd5909c3523787634"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "048fdbe1fe07e6cff29fbb5eda89039cb4ea299a84a438a99746381a837a8864"
@@ -129,14 +129,14 @@
       "name": "unknown mode accepted",
       "owner": "nonce-reuse challenger rejects unknown modes and malformed random source output",
       "failureMessages": [
-        "Error: promise resolved \"{ oracles: { …(2) }, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:49:71\n    at file:///home/user/cryp"
+        "Error: promise resolved \"{ oracles: { …(2) }, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:49:71\n    at file:///home/user/cryp"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-ClRg4EXZ.js",
-        "sha256": "d417bc22a93ab0fffb0fa7661b90d1eeb3dd2b3e90e2e9fd30d698d17b49e5e1"
+        "file": "dist/assets/index-Bmcgbx4L.js",
+        "sha256": "ef43eb84ffb9e65f3ec2c0bceac094daf64998d63df7ace1f279879ae3101db8"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "0b855c94f91a0749bfebdca3327fd2f13b3b553f73dc4bfb792774a9d03aa820"
@@ -147,14 +147,14 @@
       "name": "malformed randomness accepted",
       "owner": "nonce-reuse challenger rejects unknown modes and malformed random source output",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'Random source returned an invalid byt…' but got '\"arx key\" expected Uint8Array of leng…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12"
+        "Error: expected [Function] to throw error including 'Random source returned an invalid byt…' but got '\"arx key\" expected Uint8Array of leng…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-Dylc6gnR.js",
-        "sha256": "c16d120db37379826dcbbf462114261440dcfb6f58643906db79d39e007cdbc5"
+        "file": "dist/assets/index-BR9omz7c.js",
+        "sha256": "e91e1cc8a3482b5f97e8725c817b53e6a5629a9f55d8f53982bd63a9b9a0329a"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "cb8c44cc7569e0b1ccec0f7fdecc6d3b44bdbc0eab4511abcfda3755865e486e"
@@ -165,7 +165,7 @@
       "name": "fifth encryption permitted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:83:55\n    at process.processTicksAndRejections (node:i"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:83:55\n    at process.processTicksAndRejections (node:i"
       ],
       "otherFailures": [
         "nonce-reuse challenger checks type, then length, then the limit, as the kit does"
@@ -173,8 +173,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-CVFEac-M.js",
-        "sha256": "6a914d7b4b3d54b999685afe5a4db354ee39476c610c8b411a7e590d7e035901"
+        "file": "dist/assets/index-0pPJDO95.js",
+        "sha256": "f58f956ec868a00d9169363769f89c22ca7332b87e7c1ce992e0b2599efab16a"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "1fd0c4cb005ba74b5af417cf4f6b3a5967d708abdc4bd912c41c8224b7316080"
@@ -185,14 +185,14 @@
       "name": "empty chosen message accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-792wxiHB.js",
-        "sha256": "11112e92e0aad0c30d0a6da34df1796fe20734f35a3c55148f54af797e2bed3d"
+        "file": "dist/assets/index-DfspT4xk.js",
+        "sha256": "c3aba18577d8b47974b86d74e1ddfe515cb22057a86ebae2ac45403ebfb174d1"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "66a38bea467ef78403be3556898ed7a4a1da62d2b7d5694f4166362fd1341afb"
@@ -203,7 +203,7 @@
       "name": "oversized chosen message accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
       ],
       "otherFailures": [
         "nonce-reuse challenger checks type, then length, then the limit, as the kit does"
@@ -211,8 +211,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-oZmc_6qx.js",
-        "sha256": "a12450af8efbd8e908e0ce3ba3eb88005c1bedced5f194829f06ff5ac542794f"
+        "file": "dist/assets/index-BqBkVizQ.js",
+        "sha256": "3b66785347bd9d4c8660bd9857e95b512728e345795818c3647142552b35efee"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "2ebd6dbd73614b202f2a7cb1bbae396e1efa987216d710154c2941bfc8ead673"
@@ -223,7 +223,7 @@
       "name": "wrong chosen type accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'encrypt expects one bytes value, for …' but got 'data.map is not a function'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reus"
+        "Error: expected [Function] to throw error including 'encrypt expects one bytes value, for …' but got 'data.map is not a function'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reus"
       ],
       "otherFailures": [
         "nonce-reuse challenger checks type, then length, then the limit, as the kit does"
@@ -231,8 +231,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-D1K36fKH.js",
-        "sha256": "09c9e88d64225a6e1b7b9d0eec0119c3c242e9160986b37fd8a9087c540e35f2"
+        "file": "dist/assets/index-BlJJmHpG.js",
+        "sha256": "006481b0d5f186cd36076b2eadf9f47653d83ee91bb402db3b174a4387f91c81"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "0642859df96a696e151ea6f0a2d216134d9a3e30af35ec4b758375943faf80bf"
@@ -243,14 +243,14 @@
       "name": "non-null target accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:95:98\n    at process.processTicksAndRejections (node:i"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-BZC4cqtm.js",
-        "sha256": "b0fe6f933c9f395fcb16575dc165f2b68abb7f766787014b6f026d871de7be6b"
+        "file": "dist/assets/index-DLXZUbX5.js",
+        "sha256": "2bd6328b21ece3689c6e45558f74741ec2145e5c74dc2dd9b5bd69d88856f9de"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "fc69ea3b8bb4b1f8e0126861dda9cd52f41a5445d113057069e16483e54538ee"
@@ -261,7 +261,7 @@
       "name": "forgotten sticky failure",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:84:41\n    at process.processTicksAndRejections (node:i"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:84:41\n    at process.processTicksAndRejections (node:i"
       ],
       "otherFailures": [
         "nonce-reuse challenger rejects a result while a query is outstanding, and closes after finish"
@@ -269,8 +269,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-DSQnJ5Zh.js",
-        "sha256": "177919358bda3a09193f30d61cef618373eec39e9c847170d0e75c2f665bf411"
+        "file": "dist/assets/index-DgZXEnGJ.js",
+        "sha256": "fb947e3bdbeb591542550b4747a110733a3a52db720c463fe4c037b83caed3cf"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "19be9d34d8a474a4c005d8a3d952fcbb63754482d9d649d112017728505dcf2a"
@@ -281,14 +281,14 @@
       "name": "wrong result type accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-NWeE_UHF.js",
-        "sha256": "063e7ba8755c7b4cc88dd0295d018a48838e9cd03fa1c56564f117bf0cbf8e09"
+        "file": "dist/assets/index-CTg9jVL-.js",
+        "sha256": "b188513edca6fd25f02c8f218e3bf23bf35477b4a4e31cbf50988d52189863a8"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "a94d7398d09afe7eda7174939494f5f7a551b29de91905edc72de4c697c4cc6f"
@@ -299,14 +299,14 @@
       "name": "empty result accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-J9Z1otZO.js",
-        "sha256": "6242d993077ee7b20e04965349046cfa7547e988e1aebffed812258a9829d4f8"
+        "file": "dist/assets/index-C5AxDyNb.js",
+        "sha256": "fade34de0d5e843518a775255d5c5b22708a7413730fb8b8926000c41e2acb63"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "af7a7917d1ce5c4787625d92711581154cfd008a101dec054ab652e8aa33073b"
@@ -317,14 +317,14 @@
       "name": "65-byte result accepted",
       "owner": "nonce-reuse challenger enforces call and result schemas, 4-query limit, and sticky failures",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:106:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n   "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-Deos7org.js",
-        "sha256": "14e638ac9feb0d69e4b0708476bdbd321a16f255cc26f4065ab41be25b78b35b"
+        "file": "dist/assets/index-CYHRREAw.js",
+        "sha256": "1e4105e5015a4dd0299cb6896d67986e32d614fd477358d596b03d6c6f5b4ee1"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "69ea1d2629d12bc4557817c3c6f2aff7bbe932db4e69f45e3a95d8b993045537"
@@ -335,14 +335,14 @@
       "name": "scored with a query outstanding",
       "owner": "nonce-reuse challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:113:49\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1737:25)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:113:49\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-DoK-MwtS.js",
-        "sha256": "68ebbe4c13628ea4b645993bd280933b5b40932b707f797779cac77949b220ad"
+        "file": "dist/assets/index-BG9sXhFV.js",
+        "sha256": "66b2f34d733358f156a583c61634071f8365c88840cdfa8ca5e323fa73791e0c"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "666ed885eb6213cbbe57ce396ceaa05308ce8e57a2333a668642f97b1004ece4"
@@ -353,14 +353,14 @@
       "name": "game stays open after finish",
       "owner": "nonce-reuse challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:117:42\n    at process.processTicksAndRejections (node:"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:117:42\n    at process.processTicksAndRejections (node:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-DhwnJ2_x.js",
-        "sha256": "1d1a9d9f77d2d4de640b96d7c6b8723a81dc8abde27a6f82707b77be2dc2a3dc"
+        "file": "dist/assets/index-Db1njCS8.js",
+        "sha256": "f41c8f6cfcfda2027c838401335692e6f69c3e2e9e34212a73018deb6c7fa89d"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "ae6a966b8ba5d31bb247a0a8689b98024d4bdb44f03817d4fedbb51fdce367b0"
@@ -371,14 +371,14 @@
       "name": "limit checked before length",
       "owner": "nonce-reuse challenger checks type, then length, then the limit, as the kit does",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'A message to encrypt must have 1 to 6…' but got 'This game encrypts at most 4 messages.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-f12"
+        "Error: expected [Function] to throw error including 'A message to encrypt must have 1 to 6…' but got 'This game encrypts at most 4 messages.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-chacha20-stream/node_modules/chai/index.js:1696:22)\n    at /tmp/chacha20-stream-challenge-mutations-R0W"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-LDWQwyGU.js",
-        "sha256": "8da0cdc2f7dfdade2fa98fbb518b46da1c3028ade9bcd58a3fb9221966b4b291"
+        "file": "dist/assets/index-BJzr8c7W.js",
+        "sha256": "4199d3b04c380c2147a514ae879bdbd83d0a2335fb08f5f7f6748cbc5c43a6a6"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "10783c780a533ba1c4b5e6abdfc6274907a055e2e6da49fd04b59f7a25da0b16"
@@ -389,14 +389,14 @@
       "name": "64-byte chosen message refused",
       "owner": "nonce-reuse challenger accepts exactly 1 and exactly 64 chosen bytes, and four encryptions",
       "failureMessages": [
-        "AssertionError: expected '1,RangeError: A message to encrypt mu…' to be '1,64,2,3' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:143:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '1,RangeError: A message to encrypt mu…' to be '1,64,2,3' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:143:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-CYLU4-b-.js",
-        "sha256": "99030afe961657903a75bee9bfc4584fa7985fb9a2546b47820b782a55711e7d"
+        "file": "dist/assets/index-Cgm3YUjP.js",
+        "sha256": "4bd0db10e7f9c85ae6ea413b41b56f722330345752ced6f6087a21dafa6ddddf"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "3fe490130d1794a5d74c4bdb62052df98061a4b3b523f25b95a21affc8f19c11"
@@ -407,14 +407,14 @@
       "name": "64-byte answer refused",
       "owner": "nonce-reuse challenger accepts exactly 1 and exactly 64 chosen bytes, and four encryptions",
       "failureMessages": [
-        "AssertionError: expected 'TypeError: Return the secret message …' to be '64,1' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:149:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'TypeError: Return the secret message …' to be '64,1' // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:149:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-xJ6b8aaR.js",
-        "sha256": "1ab2d08f2ca218a580a7950676f1266c4e849bfdd56f815865f7001597914e11"
+        "file": "dist/assets/index-DbzB1LIu.js",
+        "sha256": "5aac1cec950335558b69a6a49a02b4c877f622ac0f4401b67bae9d6045ae571f"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "17e17db2a76086eafb2763c8c46ebc704fa5e103fac1bbcfb178389d26d3c427"
@@ -425,7 +425,7 @@
       "name": "scorer ignores the bytes",
       "owner": "the win rule: exactly the secret message bytes the same length with one byte changed loses",
       "failureMessages": [
-        "AssertionError: expected [ true, …(2) ] to deeply equal [ false, …(2) ]\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:167:60\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ true, …(2) ] to deeply equal [ false, …(2) ]\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:167:60\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked program recovers no message under fresh nonces"
@@ -433,8 +433,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-BiYmOHrV.js",
-        "sha256": "d83f3958d672bc6168b37bfefdd4991c34058a68df6d8599db185e689e9c424b"
+        "file": "dist/assets/index-_feH6R8Z.js",
+        "sha256": "31ff6dbc80bac4799cadee0c45bc1efca60750d50e2ee86b18688d3aa6c451b3"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "7137edc9b2988a8f2cb00ef2b4a357587f5417293cd308086ab8f8740f095e7e"
@@ -445,7 +445,7 @@
       "name": "scorer accepts a prefix",
       "owner": "the win rule: exactly the secret message bytes the secret with a byte more or a byte less loses",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:173:68\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:173:68\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "nonce-reuse challenger encrypts the secret with RFC 8439 ChaCha20 under the drawn key and nonce"
@@ -453,8 +453,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-D3ZcFmVt.js",
-        "sha256": "113e99f259a90869ba2840e6d321ae69a8f21369fddddae66b6ca12b65ea691c"
+        "file": "dist/assets/index-DH9ccX6N.js",
+        "sha256": "5fe7a1045cf6dbc1bab0d35145cd86136251d4aeceb4ce2ef88c6216b21a4ab0"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "6e98b6a06401864ef80fa075208dcdc4e01ea9642f813541363415aa6e05887c"
@@ -465,14 +465,14 @@
       "name": "win shown with the loss text",
       "owner": "the win rule: exactly the secret message bytes the exact bytes win, with the page texts",
       "failureMessages": [
-        "AssertionError: expected [ true, …(2) ] to deeply equal [ true, …(2) ]\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:159:58\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ true, …(2) ] to deeply equal [ true, …(2) ]\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:159:58\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-D3aC-p4K.js",
-        "sha256": "a7e9c1899aa01d5acb41f2fd89b895e9291b503e6bc16b98c244193a7a9feeef"
+        "file": "dist/assets/index-DAxhuyxJ.js",
+        "sha256": "ed2161ff05486b95dec1918dc78fe9aec2f0f7083f981272c9e811af69e57dff"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "13151cb0df3070e251203234538cfa105963dc3a170eb657420da5055313e8f5"
@@ -483,14 +483,14 @@
       "name": "record leaks the secret",
       "owner": "the win rule: exactly the secret message bytes the post-game record and transcript hold counts and lengths, never the key, message or keystream",
       "failureMessages": [
-        "AssertionError: expected { construction: 'reused', …(3) } to deeply equal { construction: 'reused', …(2) }\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:180:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { construction: 'reused', …(3) } to deeply equal { construction: 'reused', …(2) }\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:180:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-EBLO00Tt.js",
-        "sha256": "7d076681271585a450425290f4e5929e18cf010eaf0c63cdab6c88a29786acfe"
+        "file": "dist/assets/index-Bj7NZr1j.js",
+        "sha256": "61cfde3a3f41ee3b5cd2772f7eaeb8f1a00d855cda00df415f34b0b2dcc1d6ff"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "7fc33f2869bc518906070888c1d8fa2e6a5bfc2b2f22c3b06ac0516d0142e7ba"
@@ -501,14 +501,14 @@
       "name": "record miscounts encryptions",
       "owner": "the win rule: exactly the secret message bytes the post-game record and transcript hold counts and lengths, never the key, message or keystream",
       "failureMessages": [
-        "AssertionError: expected { construction: 'reused', …(2) } to deeply equal { construction: 'reused', …(2) }\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:180:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { construction: 'reused', …(2) } to deeply equal { construction: 'reused', …(2) }\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:180:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-B0Oavdic.js",
-        "sha256": "635200550abf46bce935c635dce68f3930bda991191e7810f15ad58069275b7d"
+        "file": "dist/assets/index-Bx4FCzuq.js",
+        "sha256": "95f366c575d6f99ad86b287c24deb01fe20da72da8be983f805e15c9edfa26de"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "9629d1caca8d7b3a8358e7f63c479dab2fae00e821d9383b88a973dcfa4c0a7d"
@@ -519,14 +519,14 @@
       "name": "transcript shows the keystream",
       "owner": "the win rule: exactly the secret message bytes the post-game record and transcript hold counts and lengths, never the key, message or keystream",
       "failureMessages": [
-        "AssertionError: expected [ { method: 'encrypt', …(2) } ] to deeply equal [ { method: 'encrypt', …(2) } ]\n    at /tmp/chacha20-stream-challenge-mutations-f12PZ1/src/reuse-challenge.test.ts:181:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ { method: 'encrypt', …(2) } ] to deeply equal [ { method: 'encrypt', …(2) } ]\n    at /tmp/chacha20-stream-challenge-mutations-R0W9n5/src/reuse-challenge.test.ts:181:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-chacha20-stream/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "file": "dist/assets/index-gdDDGHW7.js",
-        "sha256": "caa3d0b7b5aab28e7f06205efa502ae8c54bfab2b86efc99a90b2c554b6683d5"
+        "file": "dist/assets/index-CnZmQZUB.js",
+        "sha256": "bc57b6759c4cd358435a78d1c6b9065ddc3ae4319f0237d3d7509bfe577a9962"
       },
       "mutatedSha256": {
         "src/reuse-challenge.ts": "e33cf749f9e9e42941e336ffb9557c916dab9a67e68303a2682d51afb1eb3998"
@@ -536,8 +536,8 @@
   ],
   "restoredPassed": 16,
   "restoredBundle": {
-    "file": "dist/assets/index-CYGOtDwK.js",
-    "sha256": "54b2f0c42db6e1f5664ec26a7104c7c54ee3695d53a5cb510c4d6a0e5c6e5b27"
+    "file": "dist/assets/index-BsYDg1jc.js",
+    "sha256": "43ef44b5b839dec9f6b6098b16baf1735edbecc20ef33bc236efca9a01fe1052"
   },
   "restored": true,
   "allKilled": true

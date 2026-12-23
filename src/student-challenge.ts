@@ -41,7 +41,7 @@ export const INPUT_HINT =
   'Each game draws a new 32-byte key, a new 12-byte target nonce and a new secret message: five words from a fixed list of 32 words, joined by single spaces (29 to 39 bytes). You win only if you return exactly these bytes.';
 
 export const BUDGET =
-  `target(None) as often as you like, and encrypt(...) at most ${ENCRYPT_LIMIT} times, with 1 to ${MAX_CHOSEN_BYTES} bytes each time.`;
+  `target(None) as often as you need, and encrypt(...) at most ${ENCRYPT_LIMIT} times, with 1 to ${MAX_CHOSEN_BYTES} bytes each time. All oracle calls together: at most 1,024 in one game.`;
 
 function exercise(
   id: string,
