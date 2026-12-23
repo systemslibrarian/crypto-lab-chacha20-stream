@@ -17,6 +17,7 @@ const markerOf = (record: (typeof READING_LIST)[number]): string => record.doi ?
 const EXHIBITS: Readonly<Record<string, string>> = {
   'Stream-cipher construction': 'section-primer',
   'ChaCha20 encryption and vectors': 'section-encrypt',
+  'Nonce-reuse attack demo': 'section-nonce-reuse',
   'Implementation attack boundaries': 'section-info',
   'Reduced-round research trace': 'reduced-chacha',
   Challenge: 'challenge',
@@ -26,8 +27,11 @@ describe('Further reading data', () => {
   it('pins the reviewed DOI and official-source set in rendered order', () => {
     expect(READING_LIST.flatMap((record) => record.doi ? [record.doi] : [])).toEqual([
       '10.17487/rfc8439',
+      '10.1145/1180405.1180435',
+      '10.1145/3133956.3134027',
       '10.1007/978-3-319-71667-1_4',
       '10.1109/fdtc.2017.14',
+      '10.1007/978-3-540-71039-4_30',
       '10.1007/978-3-031-91107-1_15',
     ]);
     expect(READING_LIST.flatMap((record) => record.officialSource ? [record.officialSource] : [])).toEqual([

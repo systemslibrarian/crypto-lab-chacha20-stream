@@ -3,8 +3,11 @@ import { expect, test } from '@playwright/test';
 const expected = [
   ['Official source (no DOI)', 'https://cr.yp.to/chacha/chacha-20080128.pdf'],
   ['doi:10.17487/rfc8439', 'https://doi.org/10.17487/rfc8439'],
+  ['doi:10.1145/1180405.1180435', 'https://doi.org/10.1145/1180405.1180435'],
+  ['doi:10.1145/3133956.3134027', 'https://doi.org/10.1145/3133956.3134027'],
   ['doi:10.1007/978-3-319-71667-1_4', 'https://doi.org/10.1007/978-3-319-71667-1_4'],
   ['doi:10.1109/fdtc.2017.14', 'https://doi.org/10.1109/fdtc.2017.14'],
+  ['doi:10.1007/978-3-540-71039-4_30', 'https://doi.org/10.1007/978-3-540-71039-4_30'],
   ['doi:10.1007/978-3-031-91107-1_15', 'https://doi.org/10.1007/978-3-031-91107-1_15'],
 ] as const;
 

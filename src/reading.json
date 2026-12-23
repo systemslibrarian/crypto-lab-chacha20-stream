@@ -19,6 +19,22 @@
     "note": "ChaCha20 encryption and vectors: The IETF specification defines the state, block function, encryption operation, test vectors and nonce-uniqueness requirement used by this exhibit. Challenge: The RFC encrypts by XORing the message with a keystream, and it says that a nonce must never repeat with the same key. Together, these explain why zero bytes encrypted under a reused nonce show the keystream."
   },
   {
+    "label": "Nonce-reuse attack demo",
+    "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
+    "doi": "10.1145/1180405.1180435",
+    "catalogId": "TP067",
+    "checkedUtc": "2026-12-23",
+    "note": "Nonce-reuse attack demo: Where this exhibit’s crib-drag needs a guess of one message, the paper recovers messages encrypted under the same keystream automatically, from a statistical language model and the type of each message alone."
+  },
+  {
+    "label": "Challenge",
+    "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2017, pp. 1313–1328.",
+    "doi": "10.1145/3133956.3134027",
+    "catalogId": "CL10394",
+    "checkedUtc": "2026-12-23",
+    "note": "Challenge: The WPA2 Wi-Fi handshake can be tricked into reinstalling a key already in use, which resets its transmit nonce so that packets can be replayed and decrypted; it is the reused nonce of the Challenge, forced in a deployed protocol."
+  },
+  {
     "label": "Implementation attack boundaries",
     "citation": "Alexandre Adomnicai, Jacques J. A. Fournier and Laurent Masson, “Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round,” Lecture Notes in Computer Science, 2017, pp. 65–84.",
     "doi": "10.1007/978-3-319-71667-1_4",
@@ -33,6 +49,14 @@
     "catalogId": "CL4391",
     "checkedUtc": "2026-12-11",
     "note": "Implementation attack boundaries: The fault model and experiments show that implementation attacks must be scoped separately from ordinary full-round cryptanalysis."
+  },
+  {
+    "label": "Reduced-round research trace",
+    "citation": "Jean-Philippe Aumasson, Simon Fischer, Shahram Khazaei, Willi Meier and Christian Rechberger, “New Features of Latin Dances: Analysis of Salsa, ChaCha, and Rumba,” Fast Software Encryption, Lecture Notes in Computer Science, 2008, pp. 470–488.",
+    "doi": "10.1007/978-3-540-71039-4_30",
+    "catalogId": "CL4404",
+    "checkedUtc": "2026-12-23",
+    "note": "Reduced-round research trace: Published in 2008, the year of the ChaCha manuscript, this analysis of Salsa, ChaCha and Rumba is an early step in the cryptanalysis of ChaCha that the trace’s 2025 paper improves."
   },
   {
     "label": "Reduced-round research trace",
